@@ -1,0 +1,39 @@
+/* ==========================================================================
+   FONTS
+   --------------------------------------------------------------------------
+   Every page loads this one file, so font changes happen here only.
+
+   1. NEULIS SANS (headings, nav, buttons) comes from Adobe Fonts
+      (Web Project "uit7xkc"). Adobe doesn't allow the font files to be
+      copied into this folder, so each page loads it with this line in
+      its <head>, just above this file:
+        <link rel="stylesheet" href="https://use.typekit.net/uit7xkc.css">
+      It provides family "neulis-sans" in weights 400, 500, 600, 700, 800.
+      If it can't load, headings fall back to Outfit (bundled below).
+
+      >>> TO SWAP THE PROJECT: change "uit7xkc" in that <link> line on
+          every page (search and replace across the .html files).
+
+   2. FUNNEL SANS (body text) and OUTFIT (Neulis fallback) are free
+      open-source fonts (SIL Open Font License) and live in /fonts.
+   ========================================================================== */
+
+
+
+/* Funnel Sans: one variable file covers weights 300 to 800 */
+@font-face {
+  font-family: "Funnel Sans";
+  src: url("../fonts/funnel-sans-latin.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Outfit: fallback for Neulis Sans while the Adobe kit is missing or loading */
+@font-face {
+  font-family: "Outfit";
+  src: url("../fonts/outfit-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

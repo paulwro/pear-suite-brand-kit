@@ -1,0 +1,1639 @@
+/* ==========================================================================
+   COMPONENTS
+   --------------------------------------------------------------------------
+   Reusable pieces, in the same order as the Figma components:
+     1. Menu button (circle that turns into "Close")
+     2. Button
+     3. Color swatch (click to copy)
+     4. Color code chip
+     5. Color combination tile
+   ========================================================================== */
+
+
+/* 1. MENU BUTTON --------------------------------------------------------
+   Tablet + phone only. A small Anjou circle. Tapping it smoothly morphs the
+   circle into a "Close" pill, then the letters rise in one at a time.
+   Closing reverses it: letters fade first, then the pill settles back into
+   the small circle. Hover growth only happens on devices with a real mouse,
+   so a tap on a phone never leaves it "stuck" big.
+   ------------------------------------------------------------------------ */
+
+.menu-trigger {
+  position: relative;
+  align-items: center;
+  justify-content: flex-end;
+  width: 73px;           /* room for the open "Close" pill */
+  height: 44px;          /* comfortable tap area; the shape inside is smaller */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;  /* no text pop-up on a long press */
+  user-select: none;
+}
+
+.menu-trigger:focus-visible { outline: none; }
+
+/* The green shape itself */
+.menu-trigger__shape {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--anjou);
+  transform: translateY(-50%);
+  transition:
+    width 0.55s var(--ease-in-out),
+    height 0.55s var(--ease-in-out),
+    right 0.55s var(--ease-in-out),
+    scale 0.2s var(--ease-out),
+    background-color 0.25s ease;
+  transition-delay: 0.12s, 0.12s, 0.12s, 0s, 0s; /* closing: wait for the letters */
+}
+
+/* Pressed: a gentle squeeze, so a tap feels answered right away */
+.menu-trigger:active .menu-trigger__shape {
+  scale: 0.92;
+}
+
+/* Keyboard focus: a ring, not a size change */
+.menu-trigger:focus-visible .menu-trigger__shape {
+  box-shadow: 0 0 0 2px var(--pacific), 0 0 0 4px var(--anjou);
+}
+
+/* Hover (closed, mouse only): the circle swells gently from its center */
+@media (hover: hover) {
+  .menu-trigger[aria-expanded="false"]:hover .menu-trigger__shape {
+    width: 28px;
+    height: 28px;
+    right: -4px;
+    transition-delay: 0s;
+    transition-duration: 0.35s;
+  }
+
+  .menu-trigger[aria-expanded="true"]:hover .menu-trigger__shape {
+    background: var(--anjou-hover);
+  }
+}
+
+/* Open: the circle stretches left into the pill */
+.menu-trigger[aria-expanded="true"] .menu-trigger__shape {
+  width: 73px;
+  height: 35px;
+  right: 0;
+  transition-delay: 0s;
+}
+
+/* "Close" text: each letter is its own span so they can rise in one by one */
+.menu-trigger__label {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  color: var(--pacific);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.menu-trigger__label span {
+  display: inline-block;
+  transform: translateY(60%);
+  opacity: 0;
+  transition: transform 0.15s ease-in, opacity 0.12s ease-in;
+}
+
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span {
+  transform: none;
+  opacity: 1;
+  transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease-out);
+}
+
+/* Letters come in left to right once the pill is mostly open */
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(1) { transition-delay: 0.28s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(2) { transition-delay: 0.32s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(3) { transition-delay: 0.36s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(4) { transition-delay: 0.40s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(5) { transition-delay: 0.44s; }
+
+
+/* 2. BUTTON -------------------------------------------------------------
+   Anjou, with an Anjou-to-Teal gradient that fades in softly on hover.
+   ------------------------------------------------------------------------ */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--anjou);
+  color: var(--pacific);
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--anjou) 0%, var(--teal) 100%);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-in-out);
+}
+
+/* Hover: the gradient melts in and the button grows gently (5%) */
+.btn:hover::before,
+.btn:focus-visible::before,
+.action-btn:not(.action-btn--dark):hover::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .btn:hover,
+  .action-btn:hover {
+    transform: scale(1.05);
+  }
+}
+
+
+/* 3. COLOR SWATCH -------------------------------------------------------
+   Each swatch is a button. Set its colors with two variables right in
+   the HTML, for example:
+     style="--swatch-bg: var(--pacific); --swatch-text: var(--white);"
+   and the hex to copy with data-copy="#012E3F".
+
+   On hover the colored card grows 5% with a soft shadow, but the text
+   inside stays put. A "Click to copy" chip replaces the copy icon.
+   ------------------------------------------------------------------------ */
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+/* A swatch that takes up two columns (Pacific in the primary row) */
+.swatch--wide {
+  grid-column: span 2;
+}
+
+.swatch {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--swatch-text, var(--pacific));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.swatch:hover,
+.swatch:focus-visible {
+  z-index: 2; /* lift above neighbors while it is enlarged */
+}
+
+.swatch:focus-visible {
+  outline: none;
+}
+
+.swatch__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 225px;
+  padding: 16px;
+}
+
+/* The color fill lives on this layer so it can grow without moving the text */
+.swatch__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-media);
+  background: var(--swatch-bg, var(--yuca));
+  transition: inset 0.35s var(--ease-out);
+}
+
+.swatch:hover .swatch__card::before,
+.swatch:focus-visible .swatch__card::before {
+  /* grows a few pixels on every side (same amount on wide and narrow swatches) */
+  inset: -4px -5px;
+}
+
+/* Keyboard focus ring follows the enlarged card */
+.swatch:focus-visible .swatch__card::before {
+  outline: 2px solid var(--pacific);
+  outline-offset: 3px;
+}
+
+/* "Click to copy" chip: appears in the top-right corner on hover,
+   16px from the top and right edges (same as the card's padding) */
+.swatch__tooltip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  white-space: nowrap;
+  padding: 4px 10px 5px;
+  border-radius: var(--radius-chip);
+  background: var(--tooltip-bg);   /* dark chip: a shade lighter than Pacific */
+  color: var(--tooltip-text);      /* 20% Pacific: soft grey-green */
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+  pointer-events: none;
+}
+
+.swatch:hover .swatch__tooltip,
+.swatch:focus-visible .swatch__tooltip,
+.swatch.is-copied .swatch__tooltip {
+  opacity: 1;
+  transform: none;
+}
+
+.swatch__name {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* CMYK / RGB / HEX / PMS table */
+.swatch__values {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* A gradient swatch (Blue-Green Blend) */
+.swatch--blend {
+  --swatch-bg: linear-gradient(128deg, var(--blue) 0%, var(--anjou) 100%);
+}
+
+.swatch--blend .swatch__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.swatch--blend .swatch__name {
+  margin-bottom: 0;
+}
+
+.swatch--blend .chip--start {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+
+/* 4. COLOR CODE CHIP ----------------------------------------------------- */
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px 5px;
+  border-radius: var(--radius-chip);
+  background: var(--white);
+  color: var(--pacific);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+
+/* 5. COLOR COMBINATION TILE ---------------------------------------------
+   Square background with a dot in the middle. Set the two colors in HTML:
+     style="--combo-bg: var(--pacific); --combo-dot: var(--anjou);"
+   ------------------------------------------------------------------------ */
+
+.combo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: calc(80px * 6 + 12px * 5); /* 6 per row, like Figma */
+  padding: 0;
+  list-style: none;
+}
+
+.combo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+}
+
+/* The square */
+.combo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-chip);
+  background: var(--combo-bg);
+}
+
+/* The circle */
+.combo::after {
+  content: "";
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--combo-dot);
+}
+
+/* Pop-in (js/site.js adds these classes; nothing is hidden without it).
+   Circle: scales 0 → 100% with a small overshoot.
+   Square: fades and turns in slightly, a beat behind the circle.
+   --n is each tile's position, for a quick left-to-right ripple. */
+.combo-grid--animate .combo::before {
+  opacity: 0;
+  scale: 0.8;
+  rotate: -10deg;
+}
+
+.combo-grid--animate .combo::after {
+  scale: 0;
+}
+
+.combo-grid--animate.is-in .combo::after {
+  scale: 1;
+  transition: scale 0.5s var(--ease-pop);
+  transition-delay: calc(var(--n, 0) * 0.05s);
+}
+
+.combo-grid--animate.is-in .combo::before {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+  transition:
+    opacity 0.3s var(--ease-out),
+    scale 0.55s var(--ease-pop),
+    rotate 0.6s var(--ease-out);
+  transition-delay: calc(0.25s + var(--n, 0) * 0.05s);
+}
+
+
+/* ==========================================================================
+   RESPONSIVE + REDUCED MOTION
+   ========================================================================== */
+
+/* Narrow desktop and tablet: 2 swatches across */
+@media (max-width: 1280px) {
+  .swatch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phone: 1 swatch across; combo tiles shrink a little */
+@media (max-width: 640px) {
+  .swatch-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .swatch--wide {
+    grid-column: auto;
+  }
+
+  .swatch__card {
+    height: 200px;
+  }
+
+  .combo-grid {
+    gap: 10px;
+  }
+
+  .combo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .combo::after {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* People who turn off motion in their system settings get no animation */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .swatch:hover .swatch__card::before,
+  .swatch:focus-visible .swatch__card::before {
+    inset: 0;
+  }
+
+  /* Footer logo just appears, no grow */
+  .footer__logo {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   LOGO PAGE PIECES
+   ========================================================================== */
+
+/* 6. SECTION INTRO WITH A BUTTON ON THE RIGHT ------------------------------
+   Add class "section__intro--action" and put a .btn.section__action last. */
+
+.section__intro--action {
+  grid-template-columns: var(--heading-col) minmax(0, var(--text-max)) minmax(max-content, 1fr);
+}
+
+.section__action {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .section__intro--action {
+    grid-template-columns: minmax(0, var(--text-max));
+  }
+
+  .section__action {
+    justify-self: start;
+  }
+}
+
+
+/* 7. LOGO MOTION VIDEO ------------------------------------------------------ */
+
+.motion {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  /* Shows until the MP4 loads (or if it's missing) */
+  background:
+    radial-gradient(ellipse 28% 22% at 50% 100%, rgba(33, 129, 195, 0.35), transparent 70%),
+    var(--pacific);
+}
+
+.motion__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;               /* click to pause / play */
+}
+
+/* The panel clips its edges, so draw the focus ring inside */
+.motion__video:focus-visible {
+  outline-offset: -4px;
+}
+
+
+/* 8. LOGO TILES -------------------------------------------------------------
+   A colored card with a centered logo. Set the color in the HTML:
+     style="--tile-bg: var(--pacific);"
+   White tiles have no border; they sit right on the white page. */
+
+.tile-grid,
+.symbol-grid,
+.dont-grid,
+.legend {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 430 / 280; /* same landscape shape at every screen size */
+  padding: 5.5% 5.5% 8%;   /* a little extra at the bottom, like Figma */
+  border-radius: var(--radius-media);
+  background: var(--tile-bg, var(--white));
+}
+
+.tile__logo {
+  width: min(340px, 80%);
+  height: auto;
+}
+
+/* Square tiles for the symbol */
+.symbol-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tile--square {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.tile__symbol {
+  width: 43%;
+  height: auto;
+}
+
+/* Letter in a circle (A, B, C…) */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding-bottom: 2px;
+  border-radius: 50%;
+  background: var(--pacific);
+  color: var(--white);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.badge--light {
+  background: var(--white);
+  color: var(--pacific);
+}
+
+.tile .badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+/* Square symbol tiles: the letter badge scales with the tile so it never
+   crowds the symbol. Each tile is its own size container ("cqi" = 1% of
+   the tile's width): 32px badge on a 200px tile, smaller below that. */
+.tile--square {
+  container-type: inline-size;
+}
+
+.tile--square .badge {
+  top: 8cqi;
+  left: 8cqi;
+  width: clamp(16px, 16cqi, 32px);
+  height: clamp(16px, 16cqi, 32px);
+  padding-bottom: 0;
+  font-size: clamp(9px, 7cqi, 14px);
+}
+
+/* Key under the symbol grid */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding-top: 40px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 300;
+}
+
+/* Smaller letter badges in the key, so they don't overpower the text */
+.legend .badge {
+  width: 22px;
+  height: 22px;
+  padding-bottom: 0;
+  font-size: 11px;
+}
+
+
+/* 9. DO / DON'T EXAMPLES ---------------------------------------------------- */
+
+.dont-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 20px;
+}
+
+.dont__visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4.6cqi;
+  aspect-ratio: 430 / 280; /* same landscape shape at every screen size */
+  container-type: inline-size; /* "cqi" below = 1% of the card's width */
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: rgba(235, 86, 63, 0.1); /* soft red = "don't" */
+}
+
+/* Logos scale with the card: 63% of its width, like Figma (271 of 430) */
+.dont__visual img {
+  width: 63cqi;
+  height: auto;
+}
+
+/* The stacked symbol is narrower (54 of 430) */
+.dont__visual--stack img:first-child {
+  width: 12.6cqi;
+}
+
+.dont__visual--stack {
+  padding-bottom: 7cqi;
+}
+
+/* Photo example fills the whole card */
+.dont__visual--photo {
+  position: relative;
+  padding: 0;
+}
+
+.dont__visual--photo .dont__photo {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+}
+
+/* White logo placed over the photo (sizes are % of the card, like Figma) */
+.dont__visual--photo .dont__logo-overlay {
+  position: absolute;
+  top: 34%;
+  left: 18%;
+  width: 63%;
+  max-width: none;
+  height: auto;
+}
+
+/* Do/don't captions: body size; the icon lines up with the first line */
+.dont__caption,
+.note__title {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.dont__caption { margin-top: 24px; }
+
+.dont__caption img,
+.note__title img {
+  flex: 0 0 auto;
+  margin-top: calc((1.4em - 20px) / 2); /* centers the 20px icon on line one */
+}
+
+
+/* 10. DIAGRAM IMAGE --------------------------------------------------------- */
+
+/* The PNG has square corners; CSS rounds them, scaling with the column so
+   the corner never cuts into the org chart. */
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-media);
+}
+
+
+/* Logo page: phone */
+@media (max-width: 640px) {
+  .symbol-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile-grid,
+  .dont-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+
+  .symbol-grid {
+    gap: 12px;
+  }
+}
+
+
+/* ==========================================================================
+   TYPOGRAPHY PAGE PIECES
+   ========================================================================== */
+
+/* Grey line under a section title ("Headlines", "Body Copy") */
+.section__subtitle {
+  margin-top: 8px;
+  font-size: 20px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+/* Paragraphs inside a lead keep a blank line between them */
+.section__lead p + p {
+  margin-top: 1.4em;
+}
+
+/* Character set samples */
+.specimen {
+  color: var(--pacific);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.specimen--headline {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(36px, 5vw, 64px);
+}
+
+.specimen--body {
+  font-weight: 300;
+  font-size: clamp(28px, 3.75vw, 48px);
+}
+
+/* 11. TYPE HIERARCHY CARD (light + dark examples) ------------------------- */
+
+.hierarchy {
+  display: flex;
+  border-radius: var(--radius-container);
+  background: var(--yuca);
+  color: var(--pacific);
+}
+
+.hierarchy + .hierarchy {
+  margin-top: 20px;
+}
+
+.hierarchy--dark {
+  background: var(--pacific);
+  color: var(--yuca);
+}
+
+.hierarchy__stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 40px;
+}
+
+.hierarchy__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hierarchy__row--top .badge {
+  margin-top: 8px;
+}
+
+.hierarchy__row--center {
+  align-items: center;
+}
+
+.hierarchy__headline {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hierarchy__lead {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.hierarchy--dark .hierarchy__lead {
+  color: var(--anjou);
+}
+
+.hierarchy__body {
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+/* The example button in the cards (not a real link) */
+.sample-btn {
+  display: inline-block;
+  padding: 12px 22px 15px;
+  border-radius: 12px;
+  background: var(--anjou);
+  color: var(--pacific);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hierarchy__side {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 32px;
+  width: 256px;
+  padding: 40px;
+}
+
+/* "Lightmode" / "Darkmode" label above each example: just bold text */
+.mode-label {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.hierarchy + .mode-label {
+  margin-top: 40px;
+}
+
+.hierarchy__key > div {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 12px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(1, 46, 63, 0.25);
+}
+
+.hierarchy__key > div:first-child {
+  padding-top: 0;
+}
+
+.hierarchy__key > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hierarchy--dark .hierarchy__key {
+  color: var(--white);
+}
+
+.hierarchy__key .badge {
+  grid-row: span 2;
+}
+
+.hierarchy__key dt {
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.hierarchy__key dd {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.2;
+  opacity: 0.75;
+}
+
+.badge--green {
+  background: var(--pear-suite-green);
+  color: var(--white);
+}
+
+/* 12. DO / DON'T NOTES (icon + bold title + short text) ------------------- */
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+  margin: 0;
+  padding: 60px 0 0;
+  list-style: none;
+}
+
+.note p:last-child {
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.note__title {
+  margin-bottom: 12px;
+}
+
+/* Typography page: tablet and phone */
+@media (max-width: 1280px) {
+  .hierarchy {
+    flex-direction: column;
+  }
+
+  .hierarchy__side {
+    width: auto;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .hierarchy__stack {
+    padding: 24px;
+  }
+
+  .hierarchy__side {
+    padding: 0 24px 24px;
+  }
+
+  .hierarchy__row {
+    gap: 12px;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* =========================================================================
+   PHOTOGRAPHY PAGE
+   ========================================================================= */
+
+/* 13. PHOTO GRID: one wide hero photo, then rows of two ------------------ */
+
+/* Photos keep their own shape (no cropping) and never grow past the
+   Figma layout width; they only scale down. */
+.photo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+}
+
+/* Spot illustrations have white space built in, so rows sit closer */
+.photo-stack--spots {
+  gap: 0;
+}
+
+.photo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-media);
+}
+
+.notes--photo {
+  padding-top: 20px;
+}
+
+/* 14. PEAR PEOPLE: how-to graphic + 4-column portrait grid --------------- */
+
+.pear-people__how {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.pear-people {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 40px 0 0;
+  list-style: none;
+}
+
+.pear-people img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .photo-row   { grid-template-columns: 1fr; }
+  .pear-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* =========================================================================
+   ILLUSTRATION PAGE
+   ========================================================================= */
+
+/* 15. USAGE EXAMPLES: two mock website sections side by side ------------- */
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  padding: 40px 0;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+}
+
+.faux-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+  padding: 32px;
+  border-radius: var(--radius-container);
+  background: var(--container);
+  line-height: 1.5;
+}
+
+.faux-section img {
+  align-self: center;
+  max-width: 100%;
+  height: auto;
+}
+
+.faux-section__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Do/don't pairs stack below 1280px so neither gets squeezed
+   (the Application page's 2-up example grid is not affected) */
+@media (max-width: 1280px) {
+  .section__body .examples { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* =========================================================================
+   ICONOGRAPHY PAGE
+   ========================================================================= */
+
+/* 16. ICON CONSTRUCTION: grid diagram + caption -------------------------- */
+
+.icon-construction {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.icon-construction img {
+  flex: 0 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 17. ICON GRID: 6 across on desktop ------------------------------------ */
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 96px);
+  gap: 20px;
+  margin: 0;
+  padding: 56px 0;
+  list-style: none;
+}
+
+.icon-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 18. ICON CARD: icon + heading + bullets (used as a layout example) ---- */
+
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 24px;
+  border: 1px solid #C3C3C3;
+  border-radius: var(--radius-container);
+  background: var(--white);
+}
+
+.icon-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.icon-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+.icon-card__list {
+  margin: 0;
+  padding-left: 27px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.icon-card__list li + li {
+  margin-top: 8px;
+}
+
+.example__visual {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1280px) {
+  .icon-grid { grid-template-columns: repeat(4, 96px); }
+}
+
+@media (max-width: 640px) {
+  .icon-construction { flex-direction: column; align-items: flex-start; }
+  .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+}
+
+
+/* =========================================================================
+   APPLICATION PAGE
+   ========================================================================= */
+
+.section__lead--narrow {
+  max-width: 400px;
+}
+
+/* 19. TEMPLATE CARDS: thumbnail, name, size, "Open in…" link ----------- */
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 280px));
+  gap: 40px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.template-card__thumb {
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--blue);
+}
+
+.template-card__thumb--orange {
+  background: var(--orange);
+}
+
+.template-card__thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.template-card__name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.template-card__size {
+  margin: 4px 0 12px;
+  font-weight: 300;
+  font-size: 14px;
+}
+
+/* External link: white logo circle + label + small arrow */
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--pacific);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.ext-link__logo {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.ext-link__arrow {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.ext-link:hover .ext-link__arrow,
+.ext-link:focus-visible .ext-link__arrow {
+  transform: translate(2px, -2px);
+}
+
+.ext-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Links not filled in yet (js/links.js still "#") look the same but
+   don't react; hovering shows "Link coming soon" */
+.ext-link[aria-disabled="true"] {
+  cursor: default;
+  text-decoration: none;
+}
+
+/* 20. EXAMPLE GRID on Application page: two columns of framed samples -- */
+
+.section__body.examples {
+  row-gap: 80px;
+  padding: 0;
+}
+
+.example__frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-media);
+}
+
+/* 21. SOCIAL GRID: 3 across ------------------------------------------- */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-container);
+}
+
+@media (max-width: 640px) {
+  .template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+  .template-card__name { font-size: 16px; }
+  .social-grid   { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .section__body.examples { row-gap: 56px; }
+}
+
+
+/* =========================================================================
+   GENERATIVE AI PAGE
+   ========================================================================= */
+
+/* 22. PROMPT BUILDER ---------------------------------------------------- */
+/* One tab bar + a Container-colored panel. The selected tab shares the
+   panel's color, so it looks like a folder tab. All corners use the radius
+   tokens from tokens.css (tab, panel, media, container, control). */
+
+.builder__tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.builder__tab {
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+  background: transparent;
+  color: var(--pacific);
+  font: 600 16px/1.2 var(--font-body);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.builder__tab:hover { opacity: 1; }
+
+.builder__tab[aria-selected="true"] {
+  background: var(--container);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.builder__tab-short { display: none; }
+
+.builder__panel {
+  display: grid;
+  gap: 32px;
+  padding: 32px;
+  background: var(--container);
+  /* top-left stays square under the first tab */
+  border-radius: 0 var(--radius-panel) var(--radius-panel) var(--radius-panel);
+}
+
+/* Picture + "Generate in…" info */
+.builder {
+  container-type: inline-size; /* lets the panel react to its own width */
+}
+
+.builder__intro {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.builder__visual {
+  flex: 0 0 auto;
+  width: 280px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+}
+
+.builder__info {
+  display: grid;
+  gap: 12px;
+}
+
+/* Small caps label, shared by the eyebrow and the field labels */
+.builder__eyebrow,
+.field__label {
+  margin: 0;
+  color: var(--dark-blue);
+  font: 700 12px/1.2 var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field__label { color: var(--pacific); }
+
+.model-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 700 20px/1.2 var(--font-body);
+}
+
+.model-badge__logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+}
+
+.builder__how {
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+/* Subject + aspect ratio */
+.builder__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--muted-green);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  color: var(--pacific);
+  font: 400 15px/1.3 var(--font-body);
+}
+
+.field__input::placeholder { color: rgba(1, 46, 63, 0.5); }
+
+.field__input:focus {
+  outline: 2px solid var(--dark-blue);
+  outline-offset: 1px;
+}
+
+/* Select: hides the browser arrow and draws a chevron instead */
+.field--select .field__input {
+  appearance: none;
+  padding-right: 44px;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23012E3F' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+  cursor: pointer;
+}
+
+/* Prompt output */
+.builder__output {
+  display: grid;
+  gap: 12px;
+}
+
+.builder__output-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.builder__output-title {
+  margin: 0;
+  font: 700 18px/1.3 var(--font-body);
+}
+
+.builder__output-sub {
+  margin: 2px 0 0;
+  font: 300 14px/1.4 var(--font-body);
+}
+
+.builder__actions {
+  display: flex;
+  gap: 12px;
+}
+
+.builder__prompt {
+  padding: 20px;
+  border: 1px solid var(--muted-green);
+  border-radius: var(--radius-container);
+  background: var(--white);
+  font: 400 14px/1.6 var(--font-body);
+  overflow-wrap: anywhere;
+  max-height: 480px;              /* long prompts scroll inside the box */
+  overflow-y: auto;
+}
+
+.builder__prompt span { display: block; }
+.builder__md-heading { font-weight: 700; }
+.builder__md-subject { font-weight: 600; color: var(--dark-blue); }
+
+
+/* 23. ACTION BUTTON ----------------------------------------------------
+   Smaller button for tools (copy, download). Two looks:
+     .action-btn               Primary: Anjou with Pacific text
+     .action-btn--dark         Dark: Pacific with white text            */
+
+.action-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--anjou);
+  color: var(--pacific);
+  font: 600 15px/1.2 var(--font-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.5s var(--ease-out), filter 0.3s var(--ease-out);
+}
+
+/* Primary: same soft Anjou-to-Teal fade as the main button */
+.action-btn:not(.action-btn--dark)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--anjou) 0%, var(--teal) 100%);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-in-out);
+}
+
+.action-btn--dark {
+  background: var(--pacific);
+  color: var(--white);
+}
+
+.action-btn--dark:hover { filter: brightness(1.3); }
+
+
+/* Narrow panel: smaller picture with the text underneath it */
+@container (max-width: 760px) {
+  .builder__intro { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .builder__visual { width: min(240px, 100%); }
+}
+
+@media (max-width: 640px) {
+  .builder__tab { padding: 12px 16px; font-size: 15px; }
+  .builder__tab-long { display: none; }
+  .builder__tab-short { display: inline; }
+  .builder__panel { padding: 20px; gap: 24px; }
+  .builder__fields { grid-template-columns: 1fr; }
+  .builder__actions { width: 100%; }
+  .action-btn { flex: 1; justify-content: center; }
+}
+
+
+/* 24. LOGIN SCREEN (optional mockup, login.html) ---------------------------
+   Pacific page with the soft blue glow from the logo animation panel, the
+   Green and Yuca logo, and one dark card (#0F4357) with white text, the site's
+   white fields and the Anjou button. */
+
+.login-page {
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(33, 129, 195, 0.35), transparent 70%),
+    var(--pacific);
+}
+
+.login {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 40px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 48px var(--page-padding);
+}
+
+.login__logo {
+  width: min(240px, 60vw);
+  height: auto;
+}
+
+.login__card {
+  container-type: inline-size;
+  width: min(440px, 100%);
+  padding: 40px;
+  border-radius: var(--radius-panel);
+  background: var(--card-dark);
+  color: var(--white);
+}
+
+/* White labels on the dark card; focus ring in Anjou so it shows */
+.login__card .field__label { color: var(--white); }
+.login__card .field__input { border-color: transparent; }
+.login__card .field__input:focus { outline-color: var(--anjou); }
+
+.login__title {
+  margin: 0;
+  font: 600 32px/1.1 var(--font-heading);
+}
+
+.login__lead {
+  margin: 8px 0 32px;
+  font: 400 16px/1.5 var(--font-body);
+}
+
+.login__form {
+  display: grid;
+  gap: 20px;
+}
+
+.login__submit {
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.login__help {
+  margin: 24px 0 0;
+  font: 300 14px/1.4 var(--font-body);
+}
+
+.login__legal {
+  margin: 0;
+  color: var(--tooltip-text);
+  font: 400 13px/1 var(--font-body);
+}
+
+@media (max-width: 640px) {
+  .login__card { padding: 28px 24px; }
+}

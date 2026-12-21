@@ -1,0 +1,554 @@
+/* ==========================================================================
+   LAYOUT
+   --------------------------------------------------------------------------
+   The page shell every page shares:
+     1. Base styles
+     2. Sidebar navigation (desktop) / full-screen menu (tablet + phone)
+     3. Top bar ("Brand Guidelines" + menu button)
+     4. Green page header
+     5. Content sections (heading column + text)
+     6. "Next Section" card
+     7. Footer
+     8. Tablet (1024px and below) and phone (640px and below) changes
+
+   Breakpoints: desktop above 1024px, tablet 641–1024px, phone 640px and below.
+   ========================================================================== */
+
+
+/* 1. BASE ---------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pacific);
+  color: var(--pacific);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keyboard focus ring: visible only when tabbing, not when clicking */
+:focus-visible {
+  outline: 2px solid var(--anjou);
+  outline-offset: 2px;
+}
+
+.content :focus-visible {
+  outline-color: var(--pacific);
+}
+
+/* Hidden visually, still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* "Skip to content" link for keyboard users: appears when focused */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 16px;
+  background: var(--anjou);
+  color: var(--pacific);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: var(--radius-nav);
+  transform: translateY(-200%);
+}
+
+main:focus { outline: none; }   /* skip-link target, not a control */
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* The two-column shell: sidebar on the left, everything else on the right */
+.site {
+  display: flex;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.site__main {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* 2. SIDEBAR NAVIGATION -------------------------------------------------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  flex: 0 0 var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 20px;
+  background: var(--pacific);
+}
+
+.sidebar__symbol {
+  display: block;
+  width: max-content;
+  padding: 0 12px;
+}
+
+.sidebar__symbol img {
+  width: 19px;
+  height: 32px;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-nav);
+  color: var(--yuca);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover, and "you are here" (aria-current="page") share the same look */
+.nav__link:hover,
+.nav__link[aria-current="page"] {
+  background: var(--pacific-hover);
+  color: var(--anjou);
+}
+
+
+/* 3. TOP BAR ------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  padding: 0 var(--page-padding);
+  background: var(--pacific);
+}
+
+.topbar__title {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* The menu button only appears on tablet and phone (see section 8) */
+.menu-trigger {
+  display: none;
+}
+
+
+/* 4. PAGE HEADER (green band at the top of every page) ------------------- */
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding: 40px var(--page-padding);
+  background: var(--pear-suite-green);
+  color: var(--white);
+}
+
+.page-header__title {
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--white);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.page-header__row {
+  display: grid;
+  grid-template-columns: var(--heading-col) minmax(0, var(--text-max));
+  column-gap: var(--heading-gap);
+  row-gap: 24px;
+  align-items: start;
+}
+
+.page-header__find-title {
+  margin-bottom: 16px;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.page-header__find-list {
+  padding-left: 24px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.page-header__find-list a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.45); /* soft underline ("Link/On dark" in Figma) */
+  transition: text-decoration-color 0.2s;
+}
+
+.page-header__find-list a:hover,
+.page-header__find-list a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* One link only: no bullet, normal line height (e.g. Generative AI) */
+.page-header__find-list--single {
+  padding-left: 0;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.page-header__find-list li + li {
+  margin-top: 8px;
+}
+
+.page-header__intro {
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+
+/* 5. CONTENT SECTIONS ---------------------------------------------------- */
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding: 56px var(--page-padding);
+  background: var(--white);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-inner);
+}
+
+/* Heading on the left, short intro text on the right */
+.section__intro {
+  display: grid;
+  grid-template-columns: var(--heading-col) minmax(0, var(--text-max));
+  column-gap: var(--heading-gap);
+  row-gap: 16px;
+  align-items: start;
+}
+
+.section__title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.section__lead {
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+/* Swatches, images, grids: line up under the intro text, not the heading */
+.section__body {
+  margin-left: calc(var(--heading-col) + var(--heading-gap));
+  container-type: inline-size; /* lets corners scale with this column (cqi) */
+}
+
+
+/* 6. NEXT SECTION CARD --------------------------------------------------- */
+
+.next-section {
+  position: relative;
+  z-index: 1; /* so its shadow falls on the footer */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px var(--page-padding);
+  background: var(--container);
+  box-shadow: 0 96px 48px rgba(0, 0, 0, 0.12);
+  color: var(--pacific);
+  text-decoration: none;
+}
+
+.next-section__eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.next-section__title {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Arrow: on hover the circle lightens a touch and the arrow glides 4px
+   to the right, then eases back when you move away. */
+.next-section__arrow {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+}
+
+.next-section__arrow-bg {
+  fill: var(--pacific);
+  transition: fill 0.5s var(--ease-out);
+}
+
+.next-section__arrow-icon {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .next-section:hover .next-section__arrow-bg { fill: var(--pacific-hover); }
+  .next-section:hover .next-section__arrow-icon { transform: translateX(4px); }
+}
+
+.next-section:focus-visible .next-section__arrow-bg { fill: var(--pacific-hover); }
+.next-section:focus-visible .next-section__arrow-icon { transform: translateX(4px); }
+
+
+/* 7. FOOTER -------------------------------------------------------------- */
+
+/* "Garage door" reveal: the footer sticks to the bottom of the window,
+   underneath the page. Everything above it has a solid background, so it
+   stays hidden until the Next Section card scrolls up and uncovers it. */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  padding: 40px var(--page-padding);
+  background: var(--pacific);
+  color: var(--white);
+}
+
+/* Keep the page content layered above the footer */
+.topbar,
+#content {
+  position: relative;
+  z-index: 1;
+}
+
+/* The logo starts 10% smaller and invisible, then grows to full size and
+   fades in as the footer is uncovered. js/site.js sets --reveal from 0 to 1. */
+.footer__logo {
+  width: 765px;
+  height: auto;
+  opacity: var(--reveal, 1);
+  transform: scale(calc(0.9 + 0.1 * var(--reveal, 1)));
+  will-change: opacity, transform;
+}
+
+.footer__meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  width: 100%;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.footer__meta a {
+  text-decoration: none;
+}
+
+.footer__meta a:hover {
+  text-decoration: underline;
+}
+
+
+/* 7b. FADE IN ON SCROLL --------------------------------------------------
+   js/site.js adds .reveal to pictures and cards, then .is-visible as they
+   scroll into view. Uses "translate" so it never fights hover effects. */
+
+.reveal.reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition:
+    opacity 0.8s var(--ease-out),
+    translate 0.9s var(--ease-out);
+}
+
+.reveal.reveal--fade {
+  translate: none;
+}
+
+.reveal.reveal.is-visible {
+  opacity: 1;
+  translate: none;
+}
+
+
+/* 8. TABLET AND PHONE ---------------------------------------------------- */
+
+/* Tablet (1024px and below): sidebar turns into a full-screen menu,
+   heading columns stack above their text */
+@media (max-width: 1024px) {
+
+  .site {
+    display: block;
+  }
+
+  /* Top bar sticks to the top so the menu button is always reachable */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  /* Open menu covers the page (and the footer) */
+  .sidebar {
+    z-index: 25;
+  }
+
+  /* The sidebar becomes the full-screen menu, hidden until opened */
+  .sidebar {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    height: auto;
+    padding: calc(68px + 24px) 8px 40px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s var(--ease-out), visibility 0s linear 0.3s;
+  }
+
+  .sidebar.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s var(--ease-out), visibility 0s;
+  }
+
+  /* Links drift up into place one after another as the menu opens */
+  .sidebar .nav__list li {
+    opacity: 0;
+    translate: 0 12px;
+    transition: opacity 0.2s ease, translate 0.2s ease;
+  }
+
+  .sidebar.is-open .nav__list li {
+    opacity: 1;
+    translate: none;
+    transition: opacity 0.5s var(--ease-out), translate 0.6s var(--ease-out);
+    transition-delay: calc(0.12s + var(--i, 0) * 0.04s);
+  }
+
+  .sidebar__symbol {
+    display: none;
+  }
+
+  /* More room between links in the open menu */
+  .nav__list {
+    gap: 12px;
+  }
+
+  /* Stop the page behind the open menu from scrolling */
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /* Show the menu button (styles live in components.css) */
+  .menu-trigger {
+    display: inline-flex;
+  }
+
+  .page-header__row,
+  .section__intro {
+    grid-template-columns: minmax(0, var(--text-max));
+  }
+
+  .section__body {
+    margin-left: 0;
+  }
+}
+
+/* Phone (640px and below) */
+@media (max-width: 640px) {
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  /* Long titles like "Generative AI" shrink a little to fit */
+  .page-header__title {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+
+  .next-section__arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer {
+    gap: 48px;
+  }
+}

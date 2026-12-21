@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generative AI | Pear Suite Brand Kit</title>
+  <meta name="description" content="Build on-brand prompts for AI image tools to create Pear Suite lifestyle images, illustrations and Pearl artwork.">
+  <!-- Not a public site: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#012E3F">
+
+  <!-- Web address and link previews (Slack, Teams, email, LinkedIn).
+       If the site moves, change https://brand.pearsuite.com/ on these lines. -->
+  <link rel="canonical" href="https://brand.pearsuite.com/generative-ai.html">
+  <meta property="og:url" content="https://brand.pearsuite.com/generative-ai.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pear Suite Brand Kit">
+  <meta property="og:title" content="Generative AI | Pear Suite Brand Kit">
+  <meta property="og:description" content="Build on-brand prompts for AI image tools to create Pear Suite lifestyle images, illustrations and Pearl artwork.">
+  <meta property="og:image" content="https://brand.pearsuite.com/img/share/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pear Suite logo on a dark Pacific background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Generative AI | Pear Suite Brand Kit">
+  <meta name="twitter:description" content="Build on-brand prompts for AI image tools to create Pear Suite lifestyle images, illustrations and Pearl artwork.">
+  <meta name="twitter:image" content="https://brand.pearsuite.com/img/share/og-image.jpg">
+
+  <!-- Fonts first (Neulis Sans / Adobe kit is set up inside fonts.css) -->
+  <!-- Neulis Sans from Adobe Fonts (project uit7xkc); Outfit is the fallback -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uit7xkc.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Favicons -->
+  <link rel="icon" href="img/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="img/favicon/site.webmanifest">
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="site">
+
+    <!-- ===== SIDEBAR / MENU ==============================================
+         Same block on every page. Put aria-current="page" on the link
+         for the page you're on. -->
+    <aside class="sidebar" id="site-nav">
+      <a class="sidebar__symbol" href="https://pearsuite.com" target="_blank" rel="noopener noreferrer">
+        <img src="img/pear-symbol.svg" width="19" height="32" alt="Pear Suite website (opens in a new tab)">
+      </a>
+      <nav aria-label="Brand Kit">
+        <ul class="nav__list">
+          <li style="--i: 0;"><a class="nav__link" href="logo.html">Logo</a></li>
+          <li style="--i: 1;"><a class="nav__link" href="color.html">Color</a></li>
+          <li style="--i: 2;"><a class="nav__link" href="typography.html">Typography</a></li>
+          <li style="--i: 3;"><a class="nav__link" href="photography.html">Photography</a></li>
+          <li style="--i: 4;"><a class="nav__link" href="illustration.html">Illustration</a></li>
+          <li style="--i: 5;"><a class="nav__link" href="iconography.html">Iconography</a></li>
+          <li style="--i: 6;"><a class="nav__link" href="application.html">Application</a></li>
+          <li style="--i: 7;"><a class="nav__link" href="generative-ai.html" aria-current="page">Generative AI</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="site__main">
+
+      <!-- ===== TOP BAR ================================================== -->
+      <header class="topbar">
+        <p class="topbar__title">Pear Suite Brand Kit</p>
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-trigger__shape" aria-hidden="true"></span>
+          <span class="menu-trigger__label" aria-hidden="true"><span>C</span><span>l</span><span>o</span><span>s</span><span>e</span></span>
+        </button>
+      </header>
+
+      <main id="content" tabindex="-1">
+
+        <!-- ===== PAGE HEADER ============================================ -->
+        <section class="page-header" aria-labelledby="page-title">
+          <h1 class="page-header__title" id="page-title">Generative AI</h1>
+          <div class="page-header__row">
+            <div>
+              <p class="page-header__find-title">What you’ll find</p>
+              <ul class="page-header__find-list page-header__find-list--single">
+                <li><a href="#asset-generation">Generative prompts for branded imagery and illustrations</a></li>
+              </ul>
+            </div>
+            <p class="page-header__intro">Use AI to make new assets in our style. Pick a tab, add your subject, and copy the finished prompt into the recommended tool.</p>
+          </div>
+        </section>
+
+        <div class="content">
+
+          <!-- ===== ASSET GENERATION (prompt builder) ======================
+               Each tab's text, picture, model and style guide live in
+               js/prompt-builder.js. Edit them there; this HTML is the
+               frame that the script fills in. -->
+          <section class="section" id="asset-generation" aria-labelledby="gen-title">
+            <div class="section__intro">
+              <h2 class="section__title" id="gen-title">Asset Generation</h2>
+              <p class="section__lead section__lead--narrow">Pick what you’re making, describe the subject and choose a size. We add our style guide for you, so you can copy the whole prompt or download it as a .md file.</p>
+            </div>
+            <div class="section__body">
+              <div class="builder" id="builder">
+
+                <div class="builder__tabs" role="tablist" aria-label="What are you making?">
+                  <button class="builder__tab" type="button" role="tab" id="tab-lifestyle" data-tab="lifestyle" aria-controls="builder-panel" aria-selected="true">
+                    <span class="builder__tab-long">Lifestyle imagery</span><span class="builder__tab-short">Lifestyle</span>
+                  </button>
+                  <button class="builder__tab" type="button" role="tab" id="tab-illustration" data-tab="illustration" aria-controls="builder-panel" aria-selected="false" tabindex="-1">
+                    Illustration
+                  </button>
+                  <button class="builder__tab" type="button" role="tab" id="tab-pearl" data-tab="pearl" aria-controls="builder-panel" aria-selected="false" tabindex="-1">
+                    <span class="builder__tab-long">Pearl the Pear</span><span class="builder__tab-short">Pearl</span>
+                  </button>
+                </div>
+
+                <div class="builder__panel" id="builder-panel" role="tabpanel" aria-labelledby="tab-lifestyle">
+
+                  <div class="builder__intro">
+                    <img class="builder__visual" id="builder-visual" src="img/gen-ai/visual-lifestyle.jpg" width="280" height="280" alt="Example lifestyle photo: a community health worker walking down a neighborhood street">
+                    <div class="builder__info">
+                      <p class="builder__eyebrow" id="builder-eyebrow">Style guide · Lifestyle imagery</p>
+                      <p class="model-badge">
+                        <span class="model-badge__logo"><img id="builder-model-logo" src="img/logo-gemini.svg" width="22" height="22" alt=""></span>
+                        <span id="builder-model">Generate in Gemini</span>
+                      </p>
+                      <p class="builder__how" id="builder-how"></p>
+                    </div>
+                  </div>
+
+                  <div class="builder__fields">
+                    <div class="field">
+                      <label class="field__label" for="builder-subject">Subject</label>
+                      <input class="field__input" id="builder-subject" type="text" autocomplete="off">
+                    </div>
+                    <div class="field field--select builder__aspect">
+                      <label class="field__label" for="builder-aspect">Aspect ratio</label>
+                      <select class="field__input" id="builder-aspect">
+                        <option value="1:1 Square">1:1 Square</option>
+                        <option value="4:5 Portrait">4:5 Portrait</option>
+                        <option value="3:2 Landscape">3:2 Landscape</option>
+                        <option value="16:9 Wide">16:9 Wide</option>
+                        <option value="9:16 Story">9:16 Story</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="builder__output">
+                    <div class="builder__output-head">
+                      <div>
+                        <p class="builder__output-title">Your prompt</p>
+                        <p class="builder__output-sub">Our style guide, with your subject filled in.</p>
+                      </div>
+                      <div class="builder__actions">
+                        <button class="action-btn action-btn--dark" type="button" id="builder-download">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10V2M14 10v2.667A1.333 1.333 0 0 1 12.667 14H3.333A1.333 1.333 0 0 1 2 12.667V10M4.667 6.667 8 10l3.333-3.333" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          Download .md
+                        </button>
+                        <button class="action-btn" type="button" id="builder-copy">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.667 5.333h6.666c.737 0 1.334.597 1.334 1.334v6.666c0 .737-.597 1.334-1.334 1.334H6.667a1.333 1.333 0 0 1-1.334-1.334V6.667c0-.737.597-1.334 1.334-1.334ZM2.667 10.667c-.734 0-1.334-.6-1.334-1.334V2.667c0-.734.6-1.334 1.334-1.334h6.666c.734 0 1.334.6 1.334 1.334" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          <span id="builder-copy-label">Copy prompt</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="builder__prompt" id="builder-prompt" aria-live="off" tabindex="0" role="region" aria-label="Prompt preview (scrolls)"></div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+        <script src="js/prompt-builder.js"></script>
+
+        <!-- ===== NEXT SECTION =========================================== -->
+        <a class="next-section" href="logo.html">
+          <span>
+            <span class="next-section__eyebrow">Next Section</span>
+            <span class="next-section__title">Logo</span>
+          </span>
+          <!-- Arrow drawn inline so its color and position can animate on hover -->
+          <svg class="next-section__arrow" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+            <rect class="next-section__arrow-bg" width="64" height="64" rx="32"/>
+            <path class="next-section__arrow-icon" d="M22 32H42M32 42L42 32L32 22"/>
+          </svg>
+        </a>
+
+      </main>
+
+      <!-- ===== FOOTER =====================================================
+           Sits still behind the page; the Next Section card slides up off it
+           like a garage door, and the logo fades in and grows slightly. -->
+      <footer class="footer">
+        <img class="footer__logo" src="img/logo-full-yuca.svg" width="765" height="200" alt="Pear Suite">
+        <div class="footer__meta">
+          <span>© 2026, Pear Suite</span>
+          <a href="https://pearsuite.com" target="_blank" rel="noopener">pearsuite.com<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </footer>
+
+    </div><!-- /.site__main -->
+  </div><!-- /.site -->
+
+  <!-- Screen readers hear "Copied #..." when a swatch is clicked -->
+  <p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+
+  <script src="js/links.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

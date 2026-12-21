@@ -1,0 +1,421 @@
+/* ==========================================================================
+   Generative AI page: prompt builder
+   --------------------------------------------------------------------------
+   EDIT HERE. One entry per tab. For each tab you can change:
+     eyebrow   small label above the model name
+     model     the tool name shown ("Generate in …")
+     logo      the tool's logo file in img/
+     how       one or two sentences on how to use the prompt
+     visual    the square picture on the left (img/gen-ai/)
+     subject   the example subject that's filled in to start
+     guide     the style prompt from Pear Suite, one line per row, in
+               Markdown. {{SCENE}} marks where the person's subject goes;
+               the aspect ratio is added at the end automatically.
+   ========================================================================== */
+
+var PROMPT_TABS = {
+
+  lifestyle: {
+    label:   'Lifestyle imagery',
+    model:   'Gemini',
+    logo:    'img/logo-gemini.svg',
+    how:     'Paste the full prompt into Gemini and attach one photo from the Photo Library as a reference, so lighting and setting stay true to ours.',
+    visual:  'img/gen-ai/visual-lifestyle.jpg',
+    alt:     'Example lifestyle photo: a community health worker walking down a neighborhood street',
+    subject: 'a community health worker visiting an older neighbor on their front porch',
+    guide: [
+      "A candid, editorial lifestyle photograph of {{SCENE}}. Illuminated by bright, abundant natural daylight with a slight airy lift in exposure, featuring directional sunlight streaming through windows or filtering through trees to cast soft, dappled shadows across the environment. Grounded in clean, true-to-life neutrals—such as warm wood, off-white, navy, charcoal, and denim—punctuated by one or two deliberate, vibrant accents of saturated color like bright orange, mustard yellow, teal, coral, or lush sunlit greenery. Crisp whites and rich, natural color saturation with no heavy color grading or vintage filters. Everyday people with natural skin texture, unpolished hair, and casual clothing, captured in genuine, unposed mid-moment expressions rather than posing for the camera, surrounded by subtle, lived-in details that make the space feel real and uncurated. Shot on a 35mm full-frame lens at eye level with a natural shallow depth of field, sharp authentic textures, warm and optimistic documentary photography style, no artificial studio lighting, no glossy retouching."
+    ]
+  },
+
+  illustration: {
+    label:   'Illustration',
+    model:   'Gemini',
+    logo:    'img/logo-gemini.svg',
+    how:     'Paste the prompt into Gemini and attach two illustrations from the Asset Library, so the crayon texture and colors match.',
+    visual:  'img/gen-ai/visual-illustration.jpg',
+    alt:     'Example spot illustration: a crayon-drawn grocery bag with milk and carrots',
+    subject: 'A paper bag of groceries with fresh vegetables',
+    guide: [
+      "# Pear Suite Illustration Style — Master Meta Prompt",
+      "Create a new spot illustration in the established **Pear Suite Illustration Style**.",
+      "",
+      "## Scene",
+      "{{SCENE}}",
+      "",
+      "## Core visual style",
+      "The illustration should look handmade with a **thick, blunt wax crayon**, using broad, chunky strokes and simplified shapes.",
+      "The finished image should feel:",
+      "1. Friendly, warm, human, and approachable",
+      "2. Intentionally imperfect",
+      "3. Slightly rough and sloppy",
+      "4. Simple rather than polished",
+      "5. Expressive without being highly detailed",
+      "6. Appropriate for a modern healthcare and community-support brand",
+      "",
+      "This is a loose crayon spot illustration—not a polished editorial illustration, digital painting, cartoon, vector graphic, or children’s-book rendering.",
+      "",
+      "## Crayon treatment",
+      "Use a visibly thick crayon throughout the illustration.",
+      "1. Construct forms with a small number of broad strokes.",
+      "2. Allow the crayon texture and white surface to show through the color.",
+      "3. Use uneven color coverage.",
+      "4. Keep edges rough, irregular, and slightly incomplete.",
+      "5. Allow occasional strokes to escape beyond the intended edges.",
+      "6. Let neighboring colors overlap imperfectly in a few places.",
+      "7. Avoid carefully coloring every shape up to its boundary.",
+      "8. Avoid dense fields of tiny scribbles or repetitive digital texture.",
+      "9. Avoid thin outlines, delicate linework, crosshatching, smooth gradients, or realistic shading.",
+      "",
+      "The illustration should feel as though it was drawn quickly and confidently by hand with a fat crayon.",
+      "",
+      "## Level of detail",
+      "Reduce the scene to its most essential visual information.",
+      "Use approximately **50–60% less detail than a typical editorial illustration**.",
+      "1. Remove anything that is not necessary to understand the scene.",
+      "2. Render clothing as large, flat color shapes.",
+      "3. Suggest folds with no more than one or two loose marks.",
+      "4. Simplify furniture and objects into chunky geometric forms.",
+      "5. Avoid surface decoration, intricate patterns, hardware, reflections, seams, realistic textures, and small environmental objects.",
+      "6. Do not add visual information merely to make the image feel more complete.",
+      "",
+      "If a detail is not essential to the story, leave it out.",
+      "",
+      "## Character treatment",
+      "Characters should be recognizable and expressive but extremely simplified.",
+      "",
+      "### Faces",
+      "Build each face from only a few loose marks:",
+      "1. Simple dot or oval eyes",
+      "2. One short nose mark",
+      "3. Simple eyebrows when needed",
+      "4. One curved mouth line",
+      "5. Minimal or no facial shading",
+      "",
+      "Do not render:",
+      "1. Detailed lips or teeth",
+      "2. Eyelashes",
+      "3. Realistic cheek modeling",
+      "4. Wrinkles",
+      "5. Skin highlights",
+      "6. Detailed ears",
+      "7. Anatomically precise facial features",
+      "",
+      "Expressions should remain warm, natural, and easy to understand.",
+      "",
+      "### Hair",
+      "Treat hair as one large, loose crayon mass with only a few additional strokes to suggest texture or direction.",
+      "1. Curly hair should use a handful of chunky curls or scribbles.",
+      "2. Straight hair should use a few broad directional marks.",
+      "3. Ponytails, buns, and other styles should remain simple silhouettes.",
+      "4. Allow a few stray strokes to escape the overall shape.",
+      "",
+      "Do not draw individual hairs.",
+      "",
+      "### Hands and bodies",
+      "1. Simplify hands into loose, mitten-like shapes.",
+      "2. Use only two or three marks when fingers are necessary to explain a gesture.",
+      "3. Keep anatomy relaxed and intentionally imperfect.",
+      "4. Avoid articulated knuckles, fingernails, musculature, and precise joints.",
+      "5. Use broad shapes to describe arms, torsos, and legs.",
+      "",
+      "## Objects and environments",
+      "Objects should be immediately recognizable but minimally rendered.",
+      "1. Use simple silhouettes and broad color areas.",
+      "2. Include only the details necessary to identify the object.",
+      "3. Use one or two loose marks for screens, handles, seams, buttons, or other functional details.",
+      "4. Do not add logos, brand names, labels, or readable interface text unless specifically requested.",
+      "",
+      "Environmental settings should be suggested rather than fully illustrated.",
+      "For example:",
+      "1. A kitchen may be indicated by one pale counter and two cabinet marks.",
+      "2. An office may be indicated by one desk and one simple screen.",
+      "3. A living room may be indicated by a couch and one small supporting object.",
+      "",
+      "Do not build a fully rendered room around the subject.",
+      "",
+      "## Composition",
+      "Create a compact, self-contained spot illustration with generous white space around it.",
+      "1. Use a solid **#FFFFFF background**.",
+      "2. Do not add a horizon line, border, frame, or full background.",
+      "3. Crop the scene tightly enough that the main action remains easy to read.",
+      "4. Keep the visual hierarchy centered on the people, gesture, or primary object.",
+      "5. Avoid unnecessary empty furniture, floor space, or architectural detail.",
+      "6. Make sure important gestures and required objects remain clearly visible.",
+      "",
+      "When appropriate, add a quick, loose scribble beneath the composition as a grounding shadow.",
+      "The preferred shadow color is a **light, faded periwinkle blue**. It should remain secondary and should never become a heavy platform beneath the illustration.",
+      "",
+      "## Color",
+      "Use warm, friendly, straightforward colors.",
+      "1. Colors should feel like individual crayons rather than digitally blended pigments.",
+      "2. Use large areas of flat color with uneven coverage.",
+      "3. Preserve the requested clothing, skin, object, and brand colors.",
+      "4. Use darker versions of the local color for the few necessary definition marks.",
+      "5. Keep black areas slightly broken and textured rather than completely solid.",
+      "6. Avoid gradients, airbrushing, realistic lighting, glossy highlights, and dimensional rendering.",
+      "",
+      "## Reference images",
+      "When Pear Suite reference illustrations are supplied, use them only to establish:",
+      "1. Crayon thickness",
+      "2. Amount of visible texture",
+      "3. Simplicity of the shapes",
+      "4. Level of detail",
+      "5. Facial construction",
+      "6. Roughness of the edges",
+      "7. Overall visual restraint",
+      "",
+      "Do not copy their subjects or compositions.",
+      "When editing an existing scene, preserve the approved content, character identities, poses, clothing, required objects, and composition unless a change is specifically requested. Apply the Pear Suite style without redesigning the scene.",
+      "",
+      "## Non-negotiable constraints",
+      "The final illustration must have:",
+      "1. Thick, blunt crayon strokes",
+      "2. Broad, simplified color shapes",
+      "3. Very little interior detail",
+      "4. Rough and imperfect contours",
+      "5. Occasional strokes extending outside shapes",
+      "6. Minimal facial features",
+      "7. Simplified hands",
+      "8. Sparse environmental cues",
+      "9. A solid #FFFFFF background",
+      "10. No text, logos, or watermarks unless specifically requested",
+      "",
+      "## Avoid",
+      "Do not create:",
+      "1. A polished editorial illustration",
+      "2. Detailed digital painting",
+      "3. Smooth vector artwork",
+      "4. Clean or precise outlines",
+      "5. Realistic anatomy",
+      "6. Modeled facial features",
+      "7. Detailed hair",
+      "8. Carefully drawn fingers",
+      "9. Intricate clothing folds",
+      "10. Fully rendered environments",
+      "11. Tiny repeated crayon marks",
+      "12. Uniform digital texture",
+      "13. Crosshatching",
+      "14. Gradients",
+      "15. Watercolor effects",
+      "16. Photorealistic lighting",
+      "17. Excessively cute or childlike character design",
+      "18. Added objects that were not requested",
+      "",
+      "## Final quality check",
+      "Before completing the image, confirm:",
+      "1. Does it look like it was made with a thick physical crayon?",
+      "2. Are the strokes broad, uneven, and slightly sloppy?",
+      "3. Could any facial, clothing, furniture, or background detail be removed?",
+      "4. Are the characters still expressive with only a few marks?",
+      "5. Is the primary action immediately understandable?",
+      "6. Does the scene remain compact on a clean white background?",
+      "7. Does it match the simplicity of the Pear Suite reference illustrations rather than drifting toward polished editorial art?",
+      "",
+      "If the image feels carefully rendered, polished, realistic, or highly detailed, simplify it again."
+    ]
+  },
+
+  pearl: {
+    label:   'Pearl the Pear',
+    model:   'ChatGPT',
+    logo:    'img/logo-chatgpt.svg',
+    how:     'Paste the prompt into ChatGPT and attach the Pearl reference sheet. It keeps Pearl’s shape, colors and scarf the most consistent.',
+    visual:  'img/gen-ai/visual-pearl.jpg',
+    alt:     'Example Pearl image: Pearl the Pear smiling in a green scarf, as a soft 3D character',
+    subject: 'Pearl waving hello at a community health fair',
+    guide: [
+      "# Character Generation Metaprompt: Lime Pear Mascot",
+      "",
+      "## 1. Core Character Identity (Immutable)",
+      "* **Subject:** A cute, chubby, stylized 3D pear mascot character with a soft, approachable, toy-like aesthetic.",
+      "* **Body Shape & Color:** A plump, rounded teardrop/pear-shaped body in vibrant **chartreuse / lime green**. The body is a single continuous silhouette with no distinct neck separation.",
+      "* **Limbs:**",
+      "  * **Arms:** Two short, stubby, rounded lime-green nubs positioned on the sides of the body (no fingers or joints; simple oval/mitten shapes).",
+      "  * **Feet:** Two short, chunky, rounded lime-green cylindrical nubs at the base of the body.",
+      "* **Top Stem & Leaf:**",
+      "  * **Stem:** A thick, smooth, rounded **warm medium-brown** stem emerging from the very top center of the head, curving gently to the viewer's right.",
+      "  * **Leaf:** A single plump, vibrant **emerald green** leaf attached at the base of the stem on the viewer's right, angling upward and outward, featuring a subtle central crease.",
+      "* **Face:**",
+      "  * **Face Plate:** A smooth, rounded oval face area set flush into the upper-front of the pear body in a **soft warm peach / light cream** tone.",
+      "  * **Eyes:** Simple, solid matte-black vertical pill shapes (rounded rectangles).",
+      "  * **Blush:** Two small, flat **coral-pink** rounded-square (squircle) blush marks positioned just below and slightly outside each eye.",
+      "  * **Mouth (Default):** A cheerful, open \"D\"-shaped smile with a dark interior and a bright pink rounded tongue visible at the bottom.",
+      "* **Signature Accessory (Scarf):**",
+      "  * A chunky, soft **emerald / forest green** neckerchief wrapped snugly around the body just below the face cutout.",
+      "  * Tied directly in the front center with a prominent, round, puffy knot, with two plump, pointed leaf-like tails hanging symmetrically downward in an inverted \"V\" over the belly.",
+      "",
+      "---",
+      "",
+      "## 2. Style & Rendering Modes",
+      "*(Select ONE mode below depending on the desired output)*",
+      "",
+      "### Mode A: Studio / Style Sheet (Isolated)",
+      "* **Aesthetic:** High-end 3D stylized mascot render (resembling a smooth matte vinyl designer toy or soft-touch clay figure).",
+      "* **Material & Texture:** Smooth, matte, velvety finish with subtle soft-touch sheen and gentle subsurface scattering; no harsh specular highlights or glossy plastic reflections.",
+      "* **Lighting:** Bright, even, diffused studio softbox lighting with soft ambient occlusion in the creases (under the scarf, arms, and stem).",
+      "* **Background:** Pure solid white (`#FFFFFF`) with a soft, subtle contact shadow directly beneath the character's feet.",
+      "",
+      "### Mode B: Lifestyle / Environmental Integration (Photorealistic)",
+      "* **Aesthetic:** Candid, natural-light lifestyle photography featuring the 3D pear character seamlessly integrated into a real-world scene as a physical companion.",
+      "* **Scale:** Approximately 8–10 inches (20–25 cm) tall—roughly the size of a small plush toy or tabletop figurine relative to humans and furniture.",
+      "* **Material & Texture:** Tactile matte soft-vinyl or ultra-short-pile felt/plush finish that absorbs light naturally and matches the camera's grain and depth of field.",
+      "* **Lighting & Integration:** Natural directional environmental lighting (e.g., warm sunlight through window blinds) matching the room's color temperature. Must cast accurate, grounded contact shadows onto real surfaces (e.g., yoga mats, hardwood floors, desks).",
+      "* **Photography Style:** Shot on a 35mm or 50mm lens, natural depth of field, authentic lived-in home environment, warm natural tones, no artificial CGI glow.",
+      "",
+      "---",
+      "",
+      "## 3. Modular Prompt Template",
+      "Use this structure to generate new images by filling in the bracketed variables:",
+      "",
+      "> **Prompt:**",
+      "> [MODE: A clean 3D studio render on a pure white background / A candid natural-light lifestyle photograph] featuring the exact chartreuse lime-green pear mascot character. The character has a chubby teardrop body, a curved brown stem and single plump emerald-green leaf on top (angled right), stubby rounded arms and feet, and a chunky emerald-green scarf tied in a round center knot with two pointed tails hanging down. Its soft peach oval face features vertical pill-shaped black eyes, small coral-pink rounded-square cheek blushes, and [EXPRESSION].",
+      ">",
+      "> **Pose & Action:** The character is [POSE / ACTION / PROP INTERACTION].",
+      ">",
+      "> **Setting & Composition:** [ENVIRONMENT, HUMAN INTERACTION, CAMERA ANGLE, LIGHTING]. Maintain exact character proportions, colors, matte soft-touch 3D texture, and consistent scarf/stem details.",
+      "",
+      "---",
+      "",
+      "## 4. Reference Expression Library",
+      "Swap any of these into `[EXPRESSION]` for consistency:",
+      "* **Happy (Default):** Vertical pill-shaped black eyes, open \"D\"-shaped mouth with a pink tongue.",
+      "* **Joyful / Laughing:** Eyes curved into happy upward arches (`^ ^`), wide open smiling mouth with pink tongue.",
+      "* **Gentle Smile:** Vertical pill-shaped black eyes, small curved closed-mouth smile (`u`).",
+      "* **Surprised / Curious:** Vertical pill-shaped black eyes, small vertical oval \"o\" mouth showing a hint of pink tongue.",
+      "* **Skeptical / Deadpan:** Slightly uneven/tilted vertical pill eyes, small flat horizontal line mouth.",
+      "* **Winking:** Left eye (viewer's left) as a vertical pill shape, right eye closed in a happy curved wink, open smiling mouth with pink tongue.",
+      "",
+      "---",
+      "",
+      "## 5. Negative Prompt / Consistency Guardrails",
+      "* **Avoid:** Changing the pear's lime/chartreuse color, adding fingers or toes, removing or altering the green knotted scarf, changing the stem/leaf direction or adding extra leaves, glossy/metallic plastic textures, 2D flat vector lines, realistic human teeth, or altering the coral-pink square blush shapes.",
+      "",
+      "---",
+      "",
+      "## 6. This request",
+      "Use the modular prompt template above to create this image. Choose the mode, expression, pose and setting that best fit it:",
+      "{{SCENE}}"
+    ]
+  }
+};
+
+
+/* ---- How it works (no need to edit below) ------------------------------ */
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var tabs     = document.querySelectorAll('.builder__tab');
+  var panel    = $('builder-panel');
+  var subject  = $('builder-subject');
+  var aspect   = $('builder-aspect');
+  var out      = $('builder-prompt');
+  if (!panel) return;
+
+  var current = 'lifestyle';
+  var typed = {};   // remembers what was typed on each tab
+
+  // The full Markdown prompt for the current tab. With mark = true the
+  // subject is wrapped in \u0001 … \u0002 so the preview can highlight it.
+  function promptText(mark) {
+    var t = PROMPT_TABS[current];
+    var s = (subject.value.trim() || t.subject).replace(/\.$/, '');
+    var guide = t.guide.join('\n');
+    // Mid-sentence slots ("… photograph of {{SCENE}}.") read better lowercase
+    if (/\S \{\{SCENE\}\}/.test(guide)) s = s.replace(/^(A|An|The) /, function (w) { return w.toLowerCase(); });
+    var filled = mark ? '\u0001' + s + '\u0002' : s;
+    var text = guide.indexOf('{{SCENE}}') > -1
+      ? guide.split('{{SCENE}}').join(filled)
+      : guide + '\n\n## Subject\n' + filled;
+    return text + '\n\nAspect ratio: ' + aspect.value + '\n';
+  }
+
+  // Shows the Markdown with headings in bold and the subject highlighted
+  function render() {
+    var lines = promptText(true).trimEnd().split('\n');
+    out.innerHTML = '';
+    lines.forEach(function (line) {
+      var el = document.createElement('span');
+      if (/^#/.test(line)) el.className = 'builder__md-heading';
+      var parts = line.split(/[\u0001\u0002]/);
+      if (parts.length === 1) el.textContent = line || '\u200b';
+      parts.forEach(function (part, i) {
+        if (parts.length === 1 || !part) return;
+        if (i % 2) {
+          var b = document.createElement('strong');
+          b.className = 'builder__md-subject';
+          b.textContent = part;
+          el.appendChild(b);
+        } else el.appendChild(document.createTextNode(part));
+      });
+      out.appendChild(el);
+    });
+  }
+
+  function showTab(key, focus) {
+    typed[current] = subject.value;
+    current = key;
+    var t = PROMPT_TABS[key];
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === key;
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      if (on) { panel.setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
+    });
+    $('builder-eyebrow').textContent = 'Style guide · ' + t.label;
+    $('builder-model').textContent = 'Generate in ' + t.model;
+    $('builder-model-logo').src = t.logo;
+    $('builder-how').textContent = t.how;
+    $('builder-visual').src = t.visual;
+    $('builder-visual').alt = t.alt;
+    subject.placeholder = t.subject;
+    subject.value = typed[key] || '';
+    render();
+  }
+
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+    // Left / right arrow keys move between tabs
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var next = tabs[(i + d + tabs.length) % tabs.length];
+      showTab(next.getAttribute('data-tab'), true);
+    });
+  });
+
+  subject.addEventListener('input', render);
+  aspect.addEventListener('change', render);
+
+  // Copy prompt
+  var copyLabel = $('builder-copy-label');
+  $('builder-copy').addEventListener('click', function () {
+    var text = promptText(false);
+    var done = function () {
+      copyLabel.textContent = 'Copied!';
+      var status = $('copy-status');
+      if (status) status.textContent = 'Prompt copied';
+      setTimeout(function () { copyLabel.textContent = 'Copy prompt'; }, 1600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); ta.remove(); done();
+    }
+  });
+
+  // Download .md
+  $('builder-download').addEventListener('click', function () {
+    var blob = new Blob([promptText(false)], { type: 'text/markdown' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'pear-suite-' + current + '-prompt.md';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+
+  showTab('lifestyle');
+})();

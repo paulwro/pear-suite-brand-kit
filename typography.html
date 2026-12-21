@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography | Pear Suite Brand Kit</title>
+  <meta name="description" content="Pear Suite typefaces, Neulis Sans and Funnel Sans, with weights, sizes and how to set headlines, body copy and text on color.">
+  <!-- Not a public site: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#012E3F">
+
+  <!-- Web address and link previews (Slack, Teams, email, LinkedIn).
+       If the site moves, change https://brand.pearsuite.com/ on these lines. -->
+  <link rel="canonical" href="https://brand.pearsuite.com/typography.html">
+  <meta property="og:url" content="https://brand.pearsuite.com/typography.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pear Suite Brand Kit">
+  <meta property="og:title" content="Typography | Pear Suite Brand Kit">
+  <meta property="og:description" content="Pear Suite typefaces, Neulis Sans and Funnel Sans, with weights, sizes and how to set headlines, body copy and text on color.">
+  <meta property="og:image" content="https://brand.pearsuite.com/img/share/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pear Suite logo on a dark Pacific background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Typography | Pear Suite Brand Kit">
+  <meta name="twitter:description" content="Pear Suite typefaces, Neulis Sans and Funnel Sans, with weights, sizes and how to set headlines, body copy and text on color.">
+  <meta name="twitter:image" content="https://brand.pearsuite.com/img/share/og-image.jpg">
+
+  <!-- Fonts first (Neulis Sans / Adobe kit is set up inside fonts.css) -->
+  <!-- Neulis Sans from Adobe Fonts (project uit7xkc); Outfit is the fallback -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uit7xkc.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Favicons -->
+  <link rel="icon" href="img/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="img/favicon/site.webmanifest">
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="site">
+
+    <!-- ===== SIDEBAR / MENU ==============================================
+         Same block on every page. Put aria-current="page" on the link
+         for the page you're on. -->
+    <aside class="sidebar" id="site-nav">
+      <a class="sidebar__symbol" href="https://pearsuite.com" target="_blank" rel="noopener noreferrer">
+        <img src="img/pear-symbol.svg" width="19" height="32" alt="Pear Suite website (opens in a new tab)">
+      </a>
+      <nav aria-label="Brand Kit">
+        <ul class="nav__list">
+          <li style="--i: 0;"><a class="nav__link" href="logo.html">Logo</a></li>
+          <li style="--i: 1;"><a class="nav__link" href="color.html">Color</a></li>
+          <li style="--i: 2;"><a class="nav__link" href="typography.html" aria-current="page">Typography</a></li>
+          <li style="--i: 3;"><a class="nav__link" href="photography.html">Photography</a></li>
+          <li style="--i: 4;"><a class="nav__link" href="illustration.html">Illustration</a></li>
+          <li style="--i: 5;"><a class="nav__link" href="iconography.html">Iconography</a></li>
+          <li style="--i: 6;"><a class="nav__link" href="application.html">Application</a></li>
+          <li style="--i: 7;"><a class="nav__link" href="generative-ai.html">Generative AI</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="site__main">
+
+      <!-- ===== TOP BAR ================================================== -->
+      <header class="topbar">
+        <p class="topbar__title">Pear Suite Brand Kit</p>
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-trigger__shape" aria-hidden="true"></span>
+          <span class="menu-trigger__label" aria-hidden="true"><span>C</span><span>l</span><span>o</span><span>s</span><span>e</span></span>
+        </button>
+      </header>
+
+      <main id="content" tabindex="-1">
+
+        <!-- ===== PAGE HEADER ============================================ -->
+        <section class="page-header" aria-labelledby="page-title">
+          <h1 class="page-header__title" id="page-title">Typography</h1>
+          <div class="page-header__row">
+            <div>
+              <p class="page-header__find-title">What you’ll find</p>
+              <ul class="page-header__find-list">
+                <li><a href="#neulis">Headline font</a></li>
+                <li><a href="#funnel">Body copy font</a></li>
+                <li><a href="#text-color">Text and color</a></li>
+              </ul>
+            </div>
+            <p class="page-header__intro">Our two fonts work as a team: Neulis Sans gives headlines a friendly, confident voice, while Funnel Sans keeps supporting information clear and easy to read.</p>
+          </div>
+        </section>
+
+        <div class="content">
+
+          <!-- ===== NEULIS SANS ============================================ -->
+          <section class="section" id="neulis" aria-labelledby="neulis-title">
+            <div class="section__intro section__intro--action">
+              <div>
+                <h2 class="section__title" id="neulis-title">Neulis Sans</h2>
+                <p class="section__subtitle">Headlines</p>
+              </div>
+              <div class="section__lead">
+                <p>Neulis Sans is our headline font. Its rounded shapes give big messages a welcoming feel without losing impact. Use it for titles, short statements, and key callouts.</p>
+                <p>Keep headlines concise, and use bold weights to help the main idea stand out. Let Funnel Sans handle longer explanations.</p>
+              </div>
+              <a class="btn section__action" href="#" data-link="font-neulis">Download</a>
+            </div>
+            <div class="section__body">
+              <p class="specimen specimen--headline" aria-label="Neulis Sans character set">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz0123456789([{}])|*!?:;,.©&amp;%$¢#@€£¥+−×=↑→↓←"'«»“”</p>
+            </div>
+          </section>
+
+          <!-- ===== FUNNEL SANS ============================================ -->
+          <section class="section" id="funnel" aria-labelledby="funnel-title">
+            <div class="section__intro section__intro--action">
+              <div>
+                <h2 class="section__title" id="funnel-title">Funnel Sans</h2>
+                <p class="section__subtitle">Body Copy</p>
+              </div>
+              <p class="section__lead">Funnel Sans is our body copy font. Use it for paragraphs, captions, labels, and supporting details. Keep a comfortable text size and leave enough space between lines for easy reading.</p>
+              <a class="btn section__action" href="#" data-link="font-funnel">Download</a>
+            </div>
+            <div class="section__body">
+              <p class="specimen specimen--body" aria-label="Funnel Sans character set">AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz0123456789([{}])|*!?:;,.©&amp;%$¢#@€£¥+−×=↑→↓←"'«»“”</p>
+            </div>
+          </section>
+
+          <!-- ===== TEXT AND COLOR ========================================= -->
+          <section class="section" id="text-color" aria-labelledby="textcolor-title">
+            <div class="section__intro">
+              <h2 class="section__title" id="textcolor-title">Text and Color Application</h2>
+              <p class="section__lead">Use Neulis Sans for the main message and Funnel Sans for the details. Keep color simple: dark Pacific text on light backgrounds, or white text on Pacific. These two examples show the hierarchy in each.</p>
+            </div>
+            <div class="section__body">
+
+              <!-- Light example -->
+              <p class="mode-label">Lightmode</p>
+              <div class="hierarchy hierarchy--light">
+                <div class="hierarchy__stack">
+                  <div class="hierarchy__row hierarchy__row--top"><span class="badge badge--green">A</span>
+                    <p class="hierarchy__headline">At the forefront of better care</p></div>
+                  <div class="hierarchy__row"><span class="badge badge--green">B</span>
+                    <p class="hierarchy__lead">California is leading the movement to expand community-based care. In July 2022, the Department of Health Care Services (DHCS) launched the California Advancing and Innovating Medi-Cal (CalAIM) initiative, recognizing that health is shaped by more than clinical care and that social determinants of health disproportionately affect Medi-Cal members.</p></div>
+                  <div class="hierarchy__row"><span class="badge badge--green">C</span>
+                    <p class="hierarchy__body">Through CalAIM, Community Health Workers (CHWs) are now recognized as essential members of the healthcare workforce. For the first time, their services are reimbursable through Medi-Cal under the CHW benefit.</p></div>
+                  <div class="hierarchy__row hierarchy__row--center"><span class="badge badge--green">D</span>
+                    <span class="sample-btn">Learn more</span></div>
+                </div>
+                <div class="hierarchy__side">
+                  <dl class="hierarchy__key">
+                    <div><span class="badge badge--green">A</span><dt>Headline</dt><dd>Pacific</dd></div>
+                    <div><span class="badge badge--green">B</span><dt>Subhead/Lead-in</dt><dd>Pacific</dd></div>
+                    <div><span class="badge badge--green">C</span><dt>Body Copy</dt><dd>Pacific</dd></div>
+                    <div><span class="badge badge--green">D</span><dt>Button/CTA</dt><dd>Anjou button with Pacific-colored text</dd></div>
+                  </dl>
+                </div>
+              </div>
+
+              <!-- Dark example -->
+              <p class="mode-label">Darkmode</p>
+              <div class="hierarchy hierarchy--dark">
+                <div class="hierarchy__stack">
+                  <div class="hierarchy__row hierarchy__row--top"><span class="badge badge--green">A</span>
+                    <p class="hierarchy__headline">At the forefront of better care</p></div>
+                  <div class="hierarchy__row"><span class="badge badge--green">B</span>
+                    <p class="hierarchy__lead">California is leading the movement to expand community-based care. In July 2022, the Department of Health Care Services (DHCS) launched the California Advancing and Innovating Medi-Cal (CalAIM) initiative, recognizing that health is shaped by more than clinical care and that social determinants of health disproportionately affect Medi-Cal members.</p></div>
+                  <div class="hierarchy__row"><span class="badge badge--green">C</span>
+                    <p class="hierarchy__body">Through CalAIM, Community Health Workers (CHWs) are now recognized as essential members of the healthcare workforce. For the first time, their services are reimbursable through Medi-Cal under the CHW benefit.</p></div>
+                  <div class="hierarchy__row hierarchy__row--center"><span class="badge badge--green">D</span>
+                    <span class="sample-btn">Learn more</span></div>
+                </div>
+                <div class="hierarchy__side">
+                  <dl class="hierarchy__key">
+                    <div><span class="badge badge--green">A</span><dt>Headline</dt><dd>Yuca</dd></div>
+                    <div><span class="badge badge--green">B</span><dt>Subhead/Lead-in</dt><dd>Anjou</dd></div>
+                    <div><span class="badge badge--green">C</span><dt>Body Copy</dt><dd>Yuca</dd></div>
+                    <div><span class="badge badge--green">D</span><dt>Button/CTA</dt><dd>Anjou button with Pacific-colored text</dd></div>
+                  </dl>
+                </div>
+              </div>
+
+              <!-- Do / don't notes -->
+              <ul class="notes">
+                <li class="note">
+                  <p class="note__title"><img src="img/icon-do.svg" width="20" height="20" alt="Do:">Pacific on light, white on Pacific</p>
+                  <p>Pacific text on Yuca, Container, Muted Green or white. On Pacific, use white or Yuca, with Anjou for lead-ins.</p>
+                </li>
+                <li class="note">
+                  <p class="note__title"><img src="img/icon-do.svg" width="20" height="20" alt="Do:">Use the fonts in the Canva Brand Kit</p>
+                  <p>Neulis Sans and Funnel Sans are loaded in the Pear Suite Brand Kit. Pick them from there, not from search.</p>
+                </li>
+                <li class="note">
+                  <p class="note__title"><img src="img/icon-dont.svg" width="20" height="20" alt="Don't:">Don’t put text on green or bright accents</p>
+                  <p>White text on Pear Suite Green, Blue or Orange is hard to read. Keep those colors for shapes, icons and buttons.</p>
+                </li>
+                <li class="note">
+                  <p class="note__title"><img src="img/icon-dont.svg" width="20" height="20" alt="Don't:">Don’t swap in a lookalike font</p>
+                  <p>If a template shows a different font, Canva couldn’t find ours. Switch it back rather than keeping the default.</p>
+                </li>
+              </ul>
+
+            </div>
+          </section>
+
+        </div><!-- /.content -->
+
+        <!-- ===== NEXT SECTION =========================================== -->
+        <a class="next-section" href="photography.html">
+          <span>
+            <span class="next-section__eyebrow">Next Section</span>
+            <span class="next-section__title">Photography</span>
+          </span>
+          <!-- Arrow drawn inline so its color and position can animate on hover -->
+          <svg class="next-section__arrow" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+            <rect class="next-section__arrow-bg" width="64" height="64" rx="32"/>
+            <path class="next-section__arrow-icon" d="M22 32H42M32 42L42 32L32 22"/>
+          </svg>
+        </a>
+
+      </main>
+
+      <!-- ===== FOOTER =====================================================
+           Sits still behind the page; the Next Section card slides up off it
+           like a garage door, and the logo fades in and grows slightly. -->
+      <footer class="footer">
+        <img class="footer__logo" src="img/logo-full-yuca.svg" width="765" height="200" alt="Pear Suite">
+        <div class="footer__meta">
+          <span>© 2026, Pear Suite</span>
+          <a href="https://pearsuite.com" target="_blank" rel="noopener">pearsuite.com<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </footer>
+
+    </div><!-- /.site__main -->
+  </div><!-- /.site -->
+
+  <!-- Screen readers hear "Copied #..." when a swatch is clicked -->
+  <p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+
+  <script src="js/links.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

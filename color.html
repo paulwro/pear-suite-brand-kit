@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color | Pear Suite Brand Kit</title>
+  <meta name="description" content="The Pear Suite color palette with HEX, RGB and CMYK values, accent colors and accessible color combinations. Click any swatch to copy its value.">
+  <!-- Not a public site: keep it out of search engines -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#012E3F">
+
+  <!-- Web address and link previews (Slack, Teams, email, LinkedIn).
+       If the site moves, change https://brand.pearsuite.com/ on these lines. -->
+  <link rel="canonical" href="https://brand.pearsuite.com/color.html">
+  <meta property="og:url" content="https://brand.pearsuite.com/color.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pear Suite Brand Kit">
+  <meta property="og:title" content="Color | Pear Suite Brand Kit">
+  <meta property="og:description" content="The Pear Suite color palette with HEX, RGB and CMYK values, accent colors and accessible color combinations. Click any swatch to copy its value.">
+  <meta property="og:image" content="https://brand.pearsuite.com/img/share/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pear Suite logo on a dark Pacific background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Color | Pear Suite Brand Kit">
+  <meta name="twitter:description" content="The Pear Suite color palette with HEX, RGB and CMYK values, accent colors and accessible color combinations. Click any swatch to copy its value.">
+  <meta name="twitter:image" content="https://brand.pearsuite.com/img/share/og-image.jpg">
+
+  <!-- Fonts first (Neulis Sans / Adobe kit is set up inside fonts.css) -->
+  <!-- Neulis Sans from Adobe Fonts (project uit7xkc); Outfit is the fallback -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/uit7xkc.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Favicons -->
+  <link rel="icon" href="img/favicon/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="img/favicon/site.webmanifest">
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="site">
+
+    <!-- ===== SIDEBAR / MENU ==============================================
+         Same block on every page. Put aria-current="page" on the link
+         for the page you're on. -->
+    <aside class="sidebar" id="site-nav">
+      <a class="sidebar__symbol" href="https://pearsuite.com" target="_blank" rel="noopener noreferrer">
+        <img src="img/pear-symbol.svg" width="19" height="32" alt="Pear Suite website (opens in a new tab)">
+      </a>
+      <nav aria-label="Brand Kit">
+        <ul class="nav__list">
+          <li style="--i: 0;"><a class="nav__link" href="logo.html">Logo</a></li>
+          <li style="--i: 1;"><a class="nav__link" href="color.html" aria-current="page">Color</a></li>
+          <li style="--i: 2;"><a class="nav__link" href="typography.html">Typography</a></li>
+          <li style="--i: 3;"><a class="nav__link" href="photography.html">Photography</a></li>
+          <li style="--i: 4;"><a class="nav__link" href="illustration.html">Illustration</a></li>
+          <li style="--i: 5;"><a class="nav__link" href="iconography.html">Iconography</a></li>
+          <li style="--i: 6;"><a class="nav__link" href="application.html">Application</a></li>
+          <li style="--i: 7;"><a class="nav__link" href="generative-ai.html">Generative AI</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="site__main">
+
+      <!-- ===== TOP BAR ================================================== -->
+      <header class="topbar">
+        <p class="topbar__title">Pear Suite Brand Kit</p>
+        <button class="menu-trigger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="menu-trigger__shape" aria-hidden="true"></span>
+          <span class="menu-trigger__label" aria-hidden="true"><span>C</span><span>l</span><span>o</span><span>s</span><span>e</span></span>
+        </button>
+      </header>
+
+      <main id="content" tabindex="-1">
+
+        <!-- ===== PAGE HEADER ============================================ -->
+        <section class="page-header" aria-labelledby="page-title">
+          <h1 class="page-header__title" id="page-title">Color</h1>
+          <div class="page-header__row">
+            <div>
+              <p class="page-header__find-title">What you’ll find</p>
+              <ul class="page-header__find-list">
+                <li><a href="#primary">Primary colors</a></li>
+                <li><a href="#accent">Accent colors</a></li>
+                <li><a href="#combinations">Color combinations</a></li>
+              </ul>
+            </div>
+            <p class="page-header__intro">Our colors bring warmth and clarity to Pear Suite. Start with our core palette, then use accents to add personality and help important details stand out.</p>
+          </div>
+        </section>
+
+        <div class="content">
+
+          <!-- ===== PRIMARY COLORS =======================================
+               Each swatch: set --swatch-bg (the color), --swatch-text
+               (Pacific on light colors, white on dark), and data-copy
+               (the hex that gets copied).
+               PMS: when you have real values, add these two lines inside
+               the <dl>:  <dt>PMS:</dt><dd>5255 C</dd>  -->
+          <section class="section" id="primary" aria-labelledby="primary-title">
+            <div class="section__intro">
+              <h2 class="section__title" id="primary-title">Primary Colors</h2>
+              <p class="section__lead">Pacific and Pear Suite Green anchor our palette. Pair them with the lighter greens to give layouts breathing room and keep the focus on your message.</p>
+            </div>
+            <div class="section__body">
+              <div class="swatch-grid">
+
+                <button class="swatch swatch--wide" type="button" data-copy="#012E3F"
+                        style="--swatch-bg: var(--pacific); --swatch-text: var(--white);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Pacific</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>98.27.0.75</dd>
+                        <dt>RGB:</dt><dd>1.46.63</dd>
+                        <dt>HEX:</dt><dd>#012E3F</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#3EAE83"
+                        style="--swatch-bg: var(--pear-suite-green); --swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Pear Suite Green</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>64.0.25.32</dd>
+                        <dt>RGB:</dt><dd>62.174.131</dd>
+                        <dt>HEX:</dt><dd>#3EAE83</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#E8EEC1"
+                        style="--swatch-bg: var(--muted-green); --swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Muted Green</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>3.0.19.7</dd>
+                        <dt>RGB:</dt><dd>232.238.193</dd>
+                        <dt>HEX:</dt><dd>#E8EEC1</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#F1F7D8"
+                        style="--swatch-bg: var(--container); --swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Container</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>2.0.13.3</dd>
+                        <dt>RGB:</dt><dd>241.247.216</dd>
+                        <dt>HEX:</dt><dd>#F1F7D8</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#FAFFEE"
+                        style="--swatch-bg: var(--yuca); --swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Yuca</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>2.0.7.0</dd>
+                        <dt>RGB:</dt><dd>250.255.238</dd>
+                        <dt>HEX:</dt><dd>#FAFFEE</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== ACCENT COLORS ======================================== -->
+          <section class="section" id="accent" aria-labelledby="accent-title">
+            <div class="section__intro">
+              <h2 class="section__title" id="accent-title">Accent Colors</h2>
+              <p class="section__lead">Use accents for buttons, highlights, and supporting details. A little goes a long way—choose a few that work with your message rather than using every color at once.</p>
+            </div>
+            <div class="section__body">
+              <div class="swatch-grid">
+
+                <button class="swatch" type="button" data-copy="#84F897"
+                        style="--swatch-bg: var(--anjou); --swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Anjou</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>47.0.39.3</dd>
+                        <dt>RGB:</dt><dd>132.248.151</dd>
+                        <dt>HEX:</dt><dd>#84F897</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#1A6682"
+                        style="--swatch-bg: var(--dark-blue); --swatch-text: var(--white);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Dark Blue</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>80.22.0.49</dd>
+                        <dt>RGB:</dt><dd>26.102.130</dd>
+                        <dt>HEX:</dt><dd>#1A6682</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#2181C3"
+                        style="--swatch-bg: var(--blue); --swatch-text: var(--white);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Blue</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>64.23.0.21</dd>
+                        <dt>RGB:</dt><dd>33.129.195</dd>
+                        <dt>HEX:</dt><dd>#2181C3</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#523662"
+                        style="--swatch-bg: var(--plum); --swatch-text: var(--white);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Plum</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>16.45.0.62</dd>
+                        <dt>RGB:</dt><dd>82.54.98</dd>
+                        <dt>HEX:</dt><dd>#523662</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <button class="swatch" type="button" data-copy="#F09644"
+                        style="--swatch-bg: var(--orange); --swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span>
+                      <span class="swatch__name">Orange</span>
+                      <dl class="swatch__values">
+                        <dt>CMYK:</dt><dd>0.37.72.6</dd>
+                        <dt>RGB:</dt><dd>240.150.68</dd>
+                        <dt>HEX:</dt><dd>#F09644</dd>
+                      </dl>
+                    </span>
+                  </span>
+                </button>
+
+                <!-- Gradient swatch: copies both hex codes -->
+                <button class="swatch swatch--blend" type="button" data-copy="#2181C3 → #84F897"
+                        style="--swatch-text: var(--pacific);">
+                  <span class="swatch__card">
+                    <span class="chip chip--start">#2181C3</span>
+                    <span class="swatch__tooltip">Click to copy</span>
+                    <span class="swatch__bottom">
+                      <span class="swatch__name">Blue-Green Blend</span>
+                      <span class="chip">#84F897</span>
+                    </span>
+                  </span>
+                </button>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== COLOR COMBINATIONS ===================================
+               Each tile: --combo-bg is the square, --combo-dot the circle. -->
+          <section class="section" id="combinations" aria-labelledby="combos-title">
+            <div class="section__intro">
+              <h2 class="section__title" id="combos-title">Color Combinations</h2>
+              <p class="section__lead">Use these pairings as a starting point for backgrounds and graphic details. For text, keep it simple: Pacific text on light colors, or white text on Pacific.</p>
+            </div>
+            <div class="section__body">
+              <ul class="combo-grid">
+                <li class="combo" style="--combo-bg: var(--pacific); --combo-dot: var(--pear-suite-green);" role="img" aria-label="Pear Suite Green on Pacific"></li>
+                <li class="combo" style="--combo-bg: var(--pacific); --combo-dot: var(--anjou);" role="img" aria-label="Anjou on Pacific"></li>
+                <li class="combo" style="--combo-bg: var(--pacific); --combo-dot: var(--muted-green);" role="img" aria-label="Muted Green on Pacific"></li>
+                <li class="combo" style="--combo-bg: var(--pacific); --combo-dot: var(--yuca);" role="img" aria-label="Yuca on Pacific"></li>
+                <li class="combo" style="--combo-bg: var(--pear-suite-green); --combo-dot: var(--yuca);" role="img" aria-label="Yuca on Pear Suite Green"></li>
+                <li class="combo" style="--combo-bg: var(--pear-suite-green); --combo-dot: var(--anjou);" role="img" aria-label="Anjou on Pear Suite Green"></li>
+                <li class="combo" style="--combo-bg: var(--anjou); --combo-dot: var(--pacific);" role="img" aria-label="Pacific on Anjou"></li>
+                <li class="combo" style="--combo-bg: var(--anjou); --combo-dot: var(--pear-suite-green);" role="img" aria-label="Pear Suite Green on Anjou"></li>
+                <li class="combo" style="--combo-bg: var(--dark-blue); --combo-dot: var(--anjou);" role="img" aria-label="Anjou on Dark Blue"></li>
+                <li class="combo" style="--combo-bg: var(--blue); --combo-dot: var(--anjou);" role="img" aria-label="Anjou on Blue"></li>
+                <li class="combo" style="--combo-bg: var(--blue); --combo-dot: var(--yuca);" role="img" aria-label="Yuca on Blue"></li>
+                <li class="combo" style="--combo-bg: var(--orange); --combo-dot: var(--yuca);" role="img" aria-label="Yuca on Orange"></li>
+                <li class="combo" style="--combo-bg: var(--plum); --combo-dot: var(--anjou);" role="img" aria-label="Anjou on Plum"></li>
+                <li class="combo" style="--combo-bg: var(--plum); --combo-dot: var(--yuca);" role="img" aria-label="Yuca on Plum"></li>
+                <li class="combo" style="--combo-bg: var(--yuca); --combo-dot: var(--pacific);" role="img" aria-label="Pacific on Yuca"></li>
+                <li class="combo" style="--combo-bg: var(--yuca); --combo-dot: var(--pear-suite-green);" role="img" aria-label="Pear Suite Green on Yuca"></li>
+                <li class="combo" style="--combo-bg: var(--yuca); --combo-dot: var(--anjou);" role="img" aria-label="Anjou on Yuca"></li>
+              </ul>
+            </div>
+          </section>
+
+        </div><!-- /.content -->
+
+        <!-- ===== NEXT SECTION =========================================== -->
+        <a class="next-section" href="typography.html">
+          <span>
+            <span class="next-section__eyebrow">Next Section</span>
+            <span class="next-section__title">Typography</span>
+          </span>
+          <!-- Arrow drawn inline so its color and position can animate on hover -->
+          <svg class="next-section__arrow" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+            <rect class="next-section__arrow-bg" width="64" height="64" rx="32"/>
+            <path class="next-section__arrow-icon" d="M22 32H42M32 42L42 32L32 22"/>
+          </svg>
+        </a>
+
+      </main>
+
+      <!-- ===== FOOTER =====================================================
+           Sits still behind the page; the Next Section card slides up off it
+           like a garage door, and the logo fades in and grows slightly. -->
+      <footer class="footer">
+        <img class="footer__logo" src="img/logo-full-yuca.svg" width="765" height="200" alt="Pear Suite">
+        <div class="footer__meta">
+          <span>© 2026, Pear Suite</span>
+          <a href="https://pearsuite.com" target="_blank" rel="noopener">pearsuite.com<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </footer>
+
+    </div><!-- /.site__main -->
+  </div><!-- /.site -->
+
+  <!-- Screen readers hear "Copied #..." when a swatch is clicked -->
+  <p class="visually-hidden" id="copy-status" aria-live="polite"></p>
+
+  <script src="js/links.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
