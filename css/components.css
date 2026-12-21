@@ -148,6 +148,19 @@
   transition: transform 0.5s var(--ease-out);
 }
 
+/* Text placement that doesn't depend on the font's built-in spacing: the box
+   is trimmed to the capital letters, then padded to match Figma (cap top
+   about 13px down, baseline about 15px up, so the word sits a touch high).
+   Browsers without text-box support use the padding above. */
+@supports (text-box: trim-both cap alphabetic) {
+  .btn {
+    display: inline-block;
+    text-align: center;
+    text-box: trim-both cap alphabetic;
+    padding: 13px 24px 15px;
+  }
+}
+
 .btn::before {
   content: "";
   position: absolute;
