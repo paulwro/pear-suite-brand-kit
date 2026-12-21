@@ -128,8 +128,15 @@ main:focus { outline: none; }   /* skip-link target, not a control */
 }
 
 .sidebar__symbol img {
+  display: block;
   width: 19px;
   height: 32px;
+  transition: scale 0.3s var(--ease-out);
+}
+
+/* Hover: the pear grows 5% from its center */
+.sidebar__symbol:hover img {
+  scale: 1.05;
 }
 
 .nav__list {
