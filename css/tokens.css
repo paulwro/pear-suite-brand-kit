@@ -25,6 +25,7 @@
   --anjou-hover:      #97FFA8; /* "Close" pill hover */
   --tooltip-bg:       #0B3B4D; /* "Click to copy" chip: a touch lighter than Pacific */
   --tooltip-text:     #CCD5D9; /* 20% tint of Pacific */
+  --visual-stroke:    #C3C3C3; /* Figma: "Illustrative Visualization Container Stroke" (1px around example visuals) */
   --card-dark:        #0F4357; /* sign-in card (login.html), between Pacific and Dark Blue */
 
   /* ---- Fonts ----
@@ -38,6 +39,7 @@
   --heading-col:     180px;  /* width of section headings on desktop */
   --heading-gap:     80px;   /* space between heading column and text */
   --text-max:        760px;  /* longest line of body text */
+  --media-max:       1120px; /* widest an image column gets; very wide windows leave white space on the right */
   --section-gap:     120px;  /* space between sections */
   --section-inner:   56px;   /* space inside a section */
 

@@ -46,12 +46,12 @@
   background: var(--anjou);
   transform: translateY(-50%);
   transition:
-    width 0.55s var(--ease-in-out),
-    height 0.55s var(--ease-in-out),
-    right 0.55s var(--ease-in-out),
-    scale 0.2s var(--ease-out),
-    background-color 0.25s ease;
-  transition-delay: 0.12s, 0.12s, 0.12s, 0s, 0s; /* closing: wait for the letters */
+    width 0.3s var(--ease-out),
+    height 0.3s var(--ease-out),
+    right 0.3s var(--ease-out),
+    scale 0.15s var(--ease-out),
+    background-color 0.2s ease;
+  transition-delay: 0.06s, 0.06s, 0.06s, 0s, 0s; /* closing: a beat for the letters */
 }
 
 /* Pressed: a gentle squeeze, so a tap feels answered right away */
@@ -67,11 +67,11 @@
 /* Hover (closed, mouse only): the circle swells gently from its center */
 @media (hover: hover) {
   .menu-trigger[aria-expanded="false"]:hover .menu-trigger__shape {
-    width: 28px;
-    height: 28px;
-    right: -4px;
+    width: 24px;
+    height: 24px;
+    right: -2px;
     transition-delay: 0s;
-    transition-duration: 0.35s;
+    transition-duration: 0.2s;
   }
 
   .menu-trigger[aria-expanded="true"]:hover .menu-trigger__shape {
@@ -99,27 +99,28 @@
   font-weight: 500;
   font-size: 15px;
   line-height: 1.2;
+  padding-bottom: 1px;   /* Figma: 10 top / 11 bottom, so the word sits a touch high */
 }
 
 .menu-trigger__label span {
   display: inline-block;
   transform: translateY(60%);
   opacity: 0;
-  transition: transform 0.15s ease-in, opacity 0.12s ease-in;
+  transition: transform 0.1s ease-in, opacity 0.08s ease-in;
 }
 
 .menu-trigger[aria-expanded="true"] .menu-trigger__label span {
   transform: none;
   opacity: 1;
-  transition: transform 0.45s var(--ease-out), opacity 0.35s var(--ease-out);
+  transition: transform 0.25s var(--ease-out), opacity 0.2s var(--ease-out);
 }
 
 /* Letters come in left to right once the pill is mostly open */
-.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(1) { transition-delay: 0.28s; }
-.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(2) { transition-delay: 0.32s; }
-.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(3) { transition-delay: 0.36s; }
-.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(4) { transition-delay: 0.40s; }
-.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(5) { transition-delay: 0.44s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(1) { transition-delay: 0.12s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(2) { transition-delay: 0.14s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(3) { transition-delay: 0.16s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(4) { transition-delay: 0.18s; }
+.menu-trigger[aria-expanded="true"] .menu-trigger__label span:nth-child(5) { transition-delay: 0.20s; }
 
 
 /* 2. BUTTON -------------------------------------------------------------
@@ -132,7 +133,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 12px 24px 11px;   /* 1px less at the bottom so the text sits a touch higher (Figma) */
   border: 0;
   border-radius: var(--radius-button);
   background: var(--anjou);
@@ -477,6 +478,8 @@
 
 .section__intro--action {
   grid-template-columns: var(--heading-col) minmax(0, var(--text-max)) minmax(max-content, 1fr);
+  /* the button lines up with the right edge of the images below */
+  max-width: calc(var(--heading-col) + var(--heading-gap) + var(--media-max));
 }
 
 .section__action {
@@ -499,6 +502,7 @@
 
 .motion {
   position: relative;
+  max-width: calc(var(--heading-col) + var(--heading-gap) + var(--media-max));
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-media);
@@ -1068,6 +1072,22 @@
   margin: 0;
 }
 
+/* Side by side, each example shares two rows with its neighbor (visual, then
+   note). Visuals sit on a common bottom line, so the notes and their check
+   icons start at the same height even when one visual is shorter. */
+@supports (grid-template-rows: subgrid) {
+  .examples > .example {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 24px;
+  }
+
+  .examples > .example > :first-child {
+    align-self: end;
+  }
+}
+
 .faux-section {
   display: flex;
   flex-direction: column;
@@ -1142,7 +1162,7 @@
   flex-direction: column;
   gap: 32px;
   padding: 24px;
-  border: 1px solid #C3C3C3;
+  border: 1px solid var(--visual-stroke);
   border-radius: var(--radius-container);
   background: var(--white);
 }
@@ -1208,13 +1228,10 @@
 
 .template-card__thumb {
   margin-bottom: 12px;
+  padding: 7.143%;      /* 20px around the 240px mockup on the 280px card (Figma) */
   overflow: hidden;
   border-radius: var(--radius-media);
-  background: var(--blue);
-}
-
-.template-card__thumb--orange {
-  background: var(--orange);
+  background: var(--muted-green);
 }
 
 .template-card__thumb img {
@@ -1287,6 +1304,7 @@
   display: block;
   width: 100%;
   height: auto;
+  border: 1px solid var(--visual-stroke);
   border-radius: var(--radius-media);
 }
 
@@ -1339,7 +1357,7 @@
   font: 600 16px/1.2 var(--font-body);
   opacity: 0.7;
   cursor: pointer;
-  transition: opacity 0.2s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out), background-color 0.25s var(--ease-out);
 }
 
 .builder__tab:hover { opacity: 1; }
@@ -1351,6 +1369,19 @@
 }
 
 .builder__tab-short { display: none; }
+
+/* Tab switch: the picture, text and prompt cross-fade (see prompt-builder.js) */
+.builder__intro,
+.builder__prompt > * {
+  transition: opacity 0.22s var(--ease-out), translate 0.22s var(--ease-out);
+}
+
+.builder__panel.is-switching .builder__intro,
+.builder__panel.is-switching .builder__prompt > * {
+  opacity: 0;
+  translate: 0 4px;
+  transition-duration: 0.14s;
+}
 
 .builder__panel {
   display: grid;

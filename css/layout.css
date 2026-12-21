@@ -298,6 +298,7 @@ main:focus { outline: none; }   /* skip-link target, not a control */
 /* Swatches, images, grids: line up under the intro text, not the heading */
 .section__body {
   margin-left: calc(var(--heading-col) + var(--heading-gap));
+  max-width: var(--media-max);  /* images stop growing on very wide windows */
   container-type: inline-size; /* lets corners scale with this column (cqi) */
 }
 

@@ -352,16 +352,36 @@ var PROMPT_TABS = {
     });
   }
 
+  // Load every tab's picture up front so switching never waits on a download
+  Object.keys(PROMPT_TABS).forEach(function (k) { new Image().src = PROMPT_TABS[k].visual; });
+
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var swapTimer;
+
+  // Switching tabs: the tab itself changes right away, the panel's picture,
+  // text and prompt fade out quickly, swap, then fade back in.
   function showTab(key, focus) {
+    if (key === current && panel.dataset.ready) return;
     typed[current] = subject.value;
     current = key;
-    var t = PROMPT_TABS[key];
     tabs.forEach(function (b) {
       var on = b.getAttribute('data-tab') === key;
       b.setAttribute('aria-selected', on);
       b.tabIndex = on ? 0 : -1;
       if (on) { panel.setAttribute('aria-labelledby', b.id); if (focus) b.focus(); }
     });
+    clearTimeout(swapTimer);
+    if (!panel.dataset.ready || calm.matches) { fillPanel(key); panel.dataset.ready = '1'; return; }
+    panel.classList.add('is-switching');
+    swapTimer = setTimeout(function () {
+      fillPanel(key);
+      void panel.offsetWidth;   // let the new prompt lines start hidden, so they fade in too
+      panel.classList.remove('is-switching');
+    }, 150);
+  }
+
+  function fillPanel(key) {
+    var t = PROMPT_TABS[key];
     $('builder-eyebrow').textContent = 'Style guide · ' + t.label;
     $('builder-model').textContent = 'Generate in ' + t.model;
     $('builder-model-logo').src = t.logo;
