@@ -149,7 +149,7 @@ main:focus { outline: none; }   /* skip-link target, not a control */
 
 .nav__link {
   display: block;
-  padding: 10px 12px;
+  padding: 10px 12px 11px;   /* Figma: 1px extra at the bottom so the text sits a touch higher in the highlight */
   border-radius: var(--radius-nav);
   color: var(--yuca);
   font-family: var(--font-heading);
