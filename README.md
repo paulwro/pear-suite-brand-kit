@@ -73,6 +73,15 @@ your real style markdown there, one line per quoted string. The size and the
 person's subject are added at the end automatically, and "Download .md"
 saves the same text.
 
+**Reference images for the AI prompts.** The Illustration and Pearl tabs
+show a reference image that people paste into the AI tool with the prompt.
+Each is one PNG in `img/gen-ai/` (`pearl-reference-sheet.png`,
+`illustration-reference-sheet.png`) plus a small `-thumb.jpg` preview. To
+update one, save over both files with the same names. If you rearrange the
+Pearl sheet, update the "Reference image" lines in the Pearl prompt, which describe
+where each view sits. A tab with no `reference` in `js/prompt-builder.js`
+doesn't show the row.
+
 **Add a template card, icon, photo, etc.** Find the list in the page's HTML,
 copy one item, and change the image, text and `data-link` name. Comments in
 the HTML point to the right spot.

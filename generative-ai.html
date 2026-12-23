@@ -105,7 +105,7 @@
           <section class="section" id="asset-generation" aria-labelledby="gen-title">
             <div class="section__intro">
               <h2 class="section__title" id="gen-title">Asset Generation</h2>
-              <p class="section__lead section__lead--narrow">Pick what you’re making, describe the subject and choose a size. We add our style guide for you, so you can copy the whole prompt or download it as a .md file.</p>
+              <p class="section__lead section__lead--narrow">Pick what you’re making, describe the subject and choose a size. We add our style guide for you, so you can copy the whole prompt or download it as a .md file. Illustration and Pearl also come with a reference image to paste in with it.</p>
             </div>
             <div class="section__body">
               <div class="builder" id="builder">
@@ -150,6 +150,27 @@
                         <option value="16:9 Wide">16:9 Wide</option>
                         <option value="9:16 Story">9:16 Story</option>
                       </select>
+                    </div>
+                  </div>
+
+                  <!-- Shown only on tabs that have a "reference" in js/prompt-builder.js -->
+                  <div class="builder__reference" id="builder-reference" hidden>
+                    <img class="builder__reference-img" id="builder-reference-img" src="img/gen-ai/pearl-reference-thumb.jpg" width="480" height="360" alt="">
+                    <div class="builder__output-head">
+                      <div>
+                        <p class="builder__output-title">Reference image</p>
+                        <p class="builder__output-sub" id="builder-reference-note"></p>
+                      </div>
+                      <div class="builder__actions">
+                        <a class="action-btn action-btn--dark" id="builder-reference-download" href="img/gen-ai/pearl-reference-sheet.png" download>
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 10V2M14 10v2.667A1.333 1.333 0 0 1 12.667 14H3.333A1.333 1.333 0 0 1 2 12.667V10M4.667 6.667 8 10l3.333-3.333" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          Download<span class="visually-hidden"> reference image</span>
+                        </a>
+                        <button class="action-btn" type="button" id="builder-reference-copy">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6.667 5.333h6.666c.737 0 1.334.597 1.334 1.334v6.666c0 .737-.597 1.334-1.334 1.334H6.667a1.333 1.333 0 0 1-1.334-1.334V6.667c0-.737.597-1.334 1.334-1.334ZM2.667 10.667c-.734 0-1.334-.6-1.334-1.334V2.667c0-.734.6-1.334 1.334-1.334h6.666c.734 0 1.334.6 1.334 1.334" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                          <span id="builder-reference-copy-label">Copy image</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
 

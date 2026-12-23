@@ -1385,11 +1385,13 @@
 
 /* Tab switch: the picture, text and prompt cross-fade (see prompt-builder.js) */
 .builder__intro,
+.builder__reference,
 .builder__prompt > * {
   transition: opacity 0.22s var(--ease-out), translate 0.22s var(--ease-out);
 }
 
 .builder__panel.is-switching .builder__intro,
+.builder__panel.is-switching .builder__reference,
 .builder__panel.is-switching .builder__prompt > * {
   opacity: 0;
   translate: 0 4px;
@@ -1401,9 +1403,13 @@
   gap: 32px;
   padding: 32px;
   background: var(--container);
-  /* top-left stays square under the first tab */
-  border-radius: 0 var(--radius-panel) var(--radius-panel) var(--radius-panel);
+  border-radius: var(--radius-panel);
+  transition: border-top-left-radius 0.25s var(--ease-out);
 }
+
+/* The first tab sits on the panel's top-left corner, so that corner goes
+   square while it's selected and rounds again for the other tabs */
+.builder__panel[aria-labelledby="tab-lifestyle"] { border-top-left-radius: 0; }
 
 /* Picture + "Generate in…" info */
 .builder {
@@ -1502,6 +1508,25 @@
   cursor: pointer;
 }
 
+/* Reference image: a small picture beside the same title + buttons row
+   the prompt uses. Hidden on tabs with no "reference" in prompt-builder.js */
+.builder__reference {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.builder__reference[hidden] { display: none; }
+
+.builder__reference-img {
+  flex: 0 0 auto;
+  width: 160px;
+  height: auto;
+  border-radius: var(--radius-container);
+}
+
+.builder__reference .builder__output-head { flex: 1; flex-wrap: nowrap; align-items: center; }
+
 /* Prompt output */
 .builder__output {
   display: grid;
@@ -1566,9 +1591,12 @@
   color: var(--pacific);
   font: 600 15px/1.2 var(--font-body);
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   transition: transform 0.5s var(--ease-out), filter 0.3s var(--ease-out);
 }
+
+.action-btn svg { flex: none; }
 
 /* Primary: same soft Anjou-to-Teal fade as the main button */
 .action-btn:not(.action-btn--dark)::before {
@@ -1593,6 +1621,8 @@
 @container (max-width: 760px) {
   .builder__intro { flex-direction: column; align-items: flex-start; gap: 24px; }
   .builder__visual { width: min(240px, 100%); }
+  .builder__reference { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .builder__reference .builder__output-head { flex: none; flex-wrap: wrap; width: 100%; }
 }
 
 @media (max-width: 640px) {
@@ -1602,7 +1632,7 @@
   .builder__panel { padding: 20px; gap: 24px; }
   .builder__fields { grid-template-columns: 1fr; }
   .builder__actions { width: 100%; }
-  .action-btn { flex: 1; justify-content: center; }
+  .action-btn { flex: 1; justify-content: center; padding-inline: 12px; }
 }
 
 

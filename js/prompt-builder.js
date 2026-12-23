@@ -7,6 +7,9 @@
      logo      the tool's logo file in img/
      how       one or two sentences on how to use the prompt
      visual    the square picture on the left (img/gen-ai/)
+     reference (optional) the picture people attach with the prompt:
+                 file = full-size PNG, thumb = small preview, alt, note.
+                 Leave it out and the Reference image row is hidden.
      subject   the example subject that's filled in to start
      guide     the style prompt from Pear Suite, one line per row, in
                Markdown. {{SCENE}} marks where the person's subject goes;
@@ -32,9 +35,15 @@ var PROMPT_TABS = {
     label:   'Illustration',
     model:   'Gemini',
     logo:    'img/logo-gemini.svg',
-    how:     'Paste the prompt into Gemini and attach two illustrations from the Asset Library, so the crayon texture and colors match.',
+    how:     'Paste the reference image and the prompt into the same Gemini message, so the crayon texture and colors match.',
     visual:  'img/gen-ai/visual-illustration.jpg',
     alt:     'Example spot illustration: a crayon-drawn grocery bag with milk and carrots',
+    reference: {
+      file:  'img/gen-ai/illustration-reference-sheet.png',
+      thumb: 'img/gen-ai/illustration-reference-thumb.jpg',
+      alt:   'Reference sheet with four approved crayon illustrations',
+      note:  'Four approved illustrations. Paste it in with your prompt so the crayon style matches.'
+    },
     subject: 'A paper bag of groceries with fresh vegetables',
     guide: [
       "# Pear Suite Illustration Style — Master Meta Prompt",
@@ -156,7 +165,7 @@ var PROMPT_TABS = {
       "6. Avoid gradients, airbrushing, realistic lighting, glossy highlights, and dimensional rendering.",
       "",
       "## Reference images",
-      "When Pear Suite reference illustrations are supplied, use them only to establish:",
+      "Use the attached Pear Suite reference sheet (illustration-reference-sheet.png), which shows four separate approved illustrations. If it is not attached, ask for it before generating anything. Use it only to establish:",
       "1. Crayon thickness",
       "2. Amount of visible texture",
       "3. Simplicity of the shapes",
@@ -165,7 +174,7 @@ var PROMPT_TABS = {
       "6. Roughness of the edges",
       "7. Overall visual restraint",
       "",
-      "Do not copy their subjects or compositions.",
+      "Do not copy their subjects or compositions, and do not reproduce the sheet layout.",
       "When editing an existing scene, preserve the approved content, character identities, poses, clothing, required objects, and composition unless a change is specifically requested. Apply the Pear Suite style without redesigning the scene.",
       "",
       "## Non-negotiable constraints",
@@ -220,82 +229,86 @@ var PROMPT_TABS = {
     label:   'Pearl the Pear',
     model:   'ChatGPT',
     logo:    'img/logo-chatgpt.svg',
-    how:     'Paste the prompt into ChatGPT and attach the Pearl reference sheet. It keeps Pearl’s shape, colors and scarf the most consistent.',
+    how:     'Paste the reference image and the prompt into the same ChatGPT message, so Pearl’s shape, colors and scarf stay consistent.',
     visual:  'img/gen-ai/visual-pearl.jpg',
     alt:     'Example Pearl image: Pearl the Pear smiling in a green scarf, as a soft 3D character',
+    reference: {
+      file:  'img/gen-ai/pearl-reference-sheet.png',
+      thumb: 'img/gen-ai/pearl-reference-thumb.jpg',
+      alt:   'Pearl reference sheet: a large front view, four angles, six poses and six expressions',
+      note:  'Angles, poses and expressions. Paste it in with your prompt so Pearl stays accurate.'
+    },
     subject: 'Pearl waving hello at a community health fair',
     guide: [
-      "# Character Generation Metaprompt: Lime Pear Mascot",
+      "# Pear character image brief",
       "",
-      "## 1. Core Character Identity (Immutable)",
-      "* **Subject:** A cute, chubby, stylized 3D pear mascot character with a soft, approachable, toy-like aesthetic.",
-      "* **Body Shape & Color:** A plump, rounded teardrop/pear-shaped body in vibrant **chartreuse / lime green**. The body is a single continuous silhouette with no distinct neck separation.",
-      "* **Limbs:**",
-      "  * **Arms:** Two short, stubby, rounded lime-green nubs positioned on the sides of the body (no fingers or joints; simple oval/mitten shapes).",
-      "  * **Feet:** Two short, chunky, rounded lime-green cylindrical nubs at the base of the body.",
-      "* **Top Stem & Leaf:**",
-      "  * **Stem:** A thick, smooth, rounded **warm medium-brown** stem emerging from the very top center of the head, curving gently to the viewer's right.",
-      "  * **Leaf:** A single plump, vibrant **emerald green** leaf attached at the base of the stem on the viewer's right, angling upward and outward, featuring a subtle central crease.",
-      "* **Face:**",
-      "  * **Face Plate:** A smooth, rounded oval face area set flush into the upper-front of the pear body in a **soft warm peach / light cream** tone.",
-      "  * **Eyes:** Simple, solid matte-black vertical pill shapes (rounded rectangles).",
-      "  * **Blush:** Two small, flat **coral-pink** rounded-square (squircle) blush marks positioned just below and slightly outside each eye.",
-      "  * **Mouth (Default):** A cheerful, open \"D\"-shaped smile with a dark interior and a bright pink rounded tongue visible at the bottom.",
-      "* **Signature Accessory (Scarf):**",
-      "  * A chunky, soft **emerald / forest green** neckerchief wrapped snugly around the body just below the face cutout.",
-      "  * Tied directly in the front center with a prominent, round, puffy knot, with two plump, pointed leaf-like tails hanging symmetrically downward in an inverted \"V\" over the belly.",
+      "## Requested image",
       "",
-      "---",
+      "**Subject:** {{SCENE}}",
       "",
-      "## 2. Style & Rendering Modes",
-      "*(Select ONE mode below depending on the desired output)*",
+      "Work out the action, setting, expression and framing from the subject. If it names a real place, people or an activity in the real world, use lifestyle mode. Otherwise use character-only mode on a plain white background.",
       "",
-      "### Mode A: Studio / Style Sheet (Isolated)",
-      "* **Aesthetic:** High-end 3D stylized mascot render (resembling a smooth matte vinyl designer toy or soft-touch clay figure).",
-      "* **Material & Texture:** Smooth, matte, velvety finish with subtle soft-touch sheen and gentle subsurface scattering; no harsh specular highlights or glossy plastic reflections.",
-      "* **Lighting:** Bright, even, diffused studio softbox lighting with soft ambient occlusion in the creases (under the scarf, arms, and stem).",
-      "* **Background:** Pure solid white (`#FFFFFF`) with a soft, subtle contact shadow directly beneath the character's feet.",
+      "## Reference image",
       "",
-      "### Mode B: Lifestyle / Environmental Integration (Photorealistic)",
-      "* **Aesthetic:** Candid, natural-light lifestyle photography featuring the 3D pear character seamlessly integrated into a real-world scene as a physical companion.",
-      "* **Scale:** Approximately 8–10 inches (20–25 cm) tall—roughly the size of a small plush toy or tabletop figurine relative to humans and furniture.",
-      "* **Material & Texture:** Tactile matte soft-vinyl or ultra-short-pile felt/plush finish that absorbs light naturally and matches the camera's grain and depth of field.",
-      "* **Lighting & Integration:** Natural directional environmental lighting (e.g., warm sunlight through window blinds) matching the room's color temperature. Must cast accurate, grounded contact shadows onto real surfaces (e.g., yoga mats, hardwood floors, desks).",
-      "* **Photography Style:** Shot on a 35mm or 50mm lens, natural depth of field, authentic lived-in home environment, warm natural tones, no artificial CGI glow.",
+      "Use the attached Pearl reference sheet (pearl-reference-sheet.png) as the character identity reference. If no reference sheet is attached, ask for it before generating anything.",
       "",
-      "---",
+      "- The large front view, top left, is the primary reference for identity and proportions. It takes precedence if any views differ.",
+      "- The row of four, top right, shows the same shape from the front, three-quarter, side and back.",
+      "- The six poses, bottom left, and six expressions, bottom right, are for the relevant pose or expression only.",
       "",
-      "## 3. Modular Prompt Template",
-      "Use this structure to generate new images by filling in the bracketed variables:",
+      "Every view on the sheet shows the same character. Generate one instance of that character unless the subject explicitly requests otherwise. Do not reproduce the sheet layout or multiple views.",
       "",
-      "> **Prompt:**",
-      "> [MODE: A clean 3D studio render on a pure white background / A candid natural-light lifestyle photograph] featuring the exact chartreuse lime-green pear mascot character. The character has a chubby teardrop body, a curved brown stem and single plump emerald-green leaf on top (angled right), stubby rounded arms and feet, and a chunky emerald-green scarf tied in a round center knot with two pointed tails hanging down. Its soft peach oval face features vertical pill-shaped black eyes, small coral-pink rounded-square cheek blushes, and [EXPRESSION].",
-      ">",
-      "> **Pose & Action:** The character is [POSE / ACTION / PROP INTERACTION].",
-      ">",
-      "> **Setting & Composition:** [ENVIRONMENT, HUMAN INTERACTION, CAMERA ANGLE, LIGHTING]. Maintain exact character proportions, colors, matte soft-touch 3D texture, and consistent scarf/stem details.",
+      "## Character appearance",
       "",
-      "---",
+      "Recreate the pear in the attached reference sheet as faithfully as possible. Preserve the approved silhouette, proportions, colors, feature placement and material appearance.",
       "",
-      "## 4. Reference Expression Library",
-      "Swap any of these into `[EXPRESSION]` for consistency:",
-      "* **Happy (Default):** Vertical pill-shaped black eyes, open \"D\"-shaped mouth with a pink tongue.",
-      "* **Joyful / Laughing:** Eyes curved into happy upward arches (`^ ^`), wide open smiling mouth with pink tongue.",
-      "* **Gentle Smile:** Vertical pill-shaped black eyes, small curved closed-mouth smile (`u`).",
-      "* **Surprised / Curious:** Vertical pill-shaped black eyes, small vertical oval \"o\" mouth showing a hint of pink tongue.",
-      "* **Skeptical / Deadpan:** Slightly uneven/tilted vertical pill eyes, small flat horizontal line mouth.",
-      "* **Winking:** Left eye (viewer's left) as a vertical pill shape, right eye closed in a happy curved wink, open smiling mouth with pink tongue.",
+      "- A single bright chartreuse lime-green pear body, narrow and rounded at the top, widening into a broad, softly rounded base.",
+      "- A warm pale peach oval face set into the upper front of the body. No separate head or neck.",
+      "- Two simple black vertical capsule eyes, evenly spaced, with no pupils or highlights.",
+      "- Two coral-pink rounded-square cheeks.",
+      "- A simple open black smiling mouth with a rounded pink tongue in the default expression. Use an approved expression when the subject calls for a different emotion.",
+      "- One thick, curved warm brown stem with a rounded tip.",
+      "- One vivid green pointed leaf beside the stem, with a subtle central fold.",
+      "- A green scarf wrapped horizontally around the body just below the face, with a round centered knot and two pointed leaf-shaped ends.",
+      "- Short, rounded lime-green arms with simple mitten-like ends and no fingers.",
+      "- Two short, rounded lime-green feet.",
+      "- Smooth, softly rounded 3D surfaces with gentle highlights, dimensional shading and a polished toy-like finish.",
+      "- A friendly, approachable expression and natural, readable body language.",
       "",
-      "---",
+      "Keep the face, body, stem, leaf, scarf and limbs consistent with the reference design even when the pose changes.",
       "",
-      "## 5. Negative Prompt / Consistency Guardrails",
-      "* **Avoid:** Changing the pear's lime/chartreuse color, adding fingers or toes, removing or altering the green knotted scarf, changing the stem/leaf direction or adding extra leaves, glossy/metallic plastic textures, 2D flat vector lines, realistic human teeth, or altering the coral-pink square blush shapes.",
+      "## Pose and action",
       "",
-      "---",
+      "Show the pear doing what the subject describes. Make the action clear through the position of its short arms, feet and body tilt. Keep the face visible when the requested angle permits. Respect the character's simple anatomy and proportions.",
       "",
-      "## 6. This request",
-      "Use the modular prompt template above to create this image. Choose the mode, expression, pose and setting that best fit it:",
-      "{{SCENE}}"
+      "## Character-only mode",
+      "",
+      "If the mode is character only, show one complete pear against a plain white background, or the background the subject asks for. Use soft studio lighting, a subtle grounding shadow and clean space around the silhouette. Keep the stem, leaf and feet inside the frame unless the subject requests a close crop.",
+      "",
+      "## Lifestyle mode",
+      "",
+      "If the mode is lifestyle, place the pear in the real-world scene the subject describes.",
+      "",
+      "- The pear's standing height is approximately one-tenth of a typical adult's full standing height. For a 170 cm adult, the pear is about 17 cm tall, including the stem and leaf.",
+      "- Use that standing-height relationship even when the adult is seated or bending. Account for perspective and distance from the camera.",
+      "- Place the pear on a clearly defined surface. Describe its position relative to the person and nearby objects.",
+      "- Retain the pear's stylized 3D appearance in a realistic photographic environment.",
+      "- Match the scene's light direction, softness, color temperature, perspective and depth of field.",
+      "- Add a believable contact shadow where the pear meets the surface. Use natural occlusion when objects or people overlap it.",
+      "- Make the interaction physically plausible for a small character. Keep the pear visible without enlarging it beyond the specified scale.",
+      "",
+      "## Preserve and avoid",
+      "",
+      "- Preserve the reference silhouette and face geometry.",
+      "- Preserve the scarf construction and the single stem and leaf.",
+      "- Avoid realistic fruit skin, pores and botanical texture.",
+      "- Avoid eyebrows, nose, ears, hair, fingers, shoes, extra clothing and additional limbs.",
+      "- Avoid changing the pear into a flat illustration or a different character.",
+      "- Avoid extra characters, text, logos and watermarks unless explicitly requested.",
+      "",
+      "## Final review",
+      "",
+      "Check the silhouette, face, scarf, colors and limb proportions against the attached reference sheet. For lifestyle scenes, also check scale, perspective, contact shadows and interaction. Correct visible deviations before presenting the image."
     ]
   }
 };
@@ -312,6 +325,7 @@ var PROMPT_TABS = {
   var out      = $('builder-prompt');
   if (!panel) return;
 
+  var refLabel = $('builder-reference-copy-label');
   var current = 'lifestyle';
   var typed = {};   // remembers what was typed on each tab
 
@@ -353,10 +367,14 @@ var PROMPT_TABS = {
   }
 
   // Load every tab's picture up front so switching never waits on a download
-  Object.keys(PROMPT_TABS).forEach(function (k) { new Image().src = PROMPT_TABS[k].visual; });
+  Object.keys(PROMPT_TABS).forEach(function (k) {
+    var t = PROMPT_TABS[k];
+    new Image().src = t.visual;
+    if (t.reference) new Image().src = t.reference.thumb;
+  });
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var swapTimer;
+  var swapTimer, refTimer;
 
   // Switching tabs: the tab itself changes right away, the panel's picture,
   // text and prompt fade out quickly, swap, then fade back in.
@@ -388,6 +406,15 @@ var PROMPT_TABS = {
     $('builder-how').textContent = t.how;
     $('builder-visual').src = t.visual;
     $('builder-visual').alt = t.alt;
+    var ref = t.reference;
+    $('builder-reference').hidden = !ref;
+    if (ref) {
+      $('builder-reference-img').src = ref.thumb;
+      $('builder-reference-img').alt = ref.alt;
+      $('builder-reference-note').textContent = ref.note;
+      $('builder-reference-download').href = ref.file;
+      refLabel.textContent = 'Copy image';
+    }
     subject.placeholder = t.subject;
     subject.value = typed[key] || '';
     render();
@@ -425,6 +452,35 @@ var PROMPT_TABS = {
       ta.value = text; document.body.appendChild(ta); ta.select();
       document.execCommand('copy'); ta.remove(); done();
     }
+  });
+
+  // Copy image: puts the full-size reference PNG on the clipboard, ready to
+  // paste into the AI tool. Browsers that can't do that download it instead.
+  $('builder-reference-copy').addEventListener('click', function () {
+    var key = current;
+    var file = PROMPT_TABS[key].reference.file;
+    var say = function (label, spoken) {
+      if (key !== current) return;   // they've moved to another tab
+      refLabel.textContent = label;
+      var status = $('copy-status');
+      if (status) status.textContent = spoken;
+      clearTimeout(refTimer);
+      refTimer = setTimeout(function () { refLabel.textContent = 'Copy image'; }, 1600);
+    };
+    var download = function () {
+      $('builder-reference-download').click();
+      say('Downloaded', 'Reference image downloaded');
+    };
+    if (!navigator.clipboard || !navigator.clipboard.write || !window.ClipboardItem) return download();
+    // Safari needs the picture handed over as a promise, inside the click
+    var png = fetch(file).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    });
+    try {
+      navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])
+        .then(function () { say('Copied!', 'Reference image copied'); }, download);
+    } catch (e) { download(); }
   });
 
   // Download .md
